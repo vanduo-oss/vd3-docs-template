@@ -1,0 +1,174 @@
+{
+  "documents": [
+    {
+      "id": "changelog",
+      "title": "Changelog",
+      "route": "/changelog",
+      "icon": "clock-counter-clockwise",
+      "keywords": [
+        "changelog",
+        "releases",
+        "history"
+      ],
+      "category": "Overview",
+      "tab": "pages",
+      "tabTitle": "Overview",
+      "headings": [
+        "Changelog",
+        "v1.0.0"
+      ],
+      "bodyText": "Changelog Release history for this documentation site. v1.0.02026-12-03Initial standalone documentation template release.Isolated src/shell/ and scripts/shell/ boundary driven by src/docs.config.ts.Prerendered vite-ssg routes with canonical Fuse.js search index and sitemap.xml.Oola Studio Theme Customizer, split light/dark primaries, and bundled WOFF2 fonts."
+    },
+    {
+      "id": "components-example",
+      "title": "Components Example",
+      "route": "/reference/components",
+      "icon": "squares-four",
+      "keywords": [
+        "button",
+        "card",
+        "tabs",
+        "alert",
+        "code snippet"
+      ],
+      "category": "Reference",
+      "tab": "documentation",
+      "tabTitle": "Documentation",
+      "headings": [
+        "Components Example",
+        "Buttons & Badges",
+        "Tabs & Alerts"
+      ],
+      "bodyText": "Components Example Because documentation pages are standard Vue SFCs, you can render real interactive components right beside syntax-highlighted code snippets. Buttons & Badgesv1.9ReadyTabs & Alerts Interactive tabs and alerts inherit your active theme primary automatically."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "route": "/guides/configuration",
+      "icon": "sliders-horizontal",
+      "keywords": [
+        "docs.config.ts",
+        "nav.ts",
+        "brand",
+        "sidebar",
+        "dock"
+      ],
+      "category": "Guides",
+      "tab": "documentation",
+      "tabTitle": "Documentation",
+      "headings": [
+        "Configuration",
+        "Site & Shell Config (src/docs.config.ts)",
+        "Adding a New Page"
+      ],
+      "bodyText": "Configuration The reusable shell in src/shell/ reads your site metadata from src/docs.config.ts, your brand mark and favicon from src/brand.ts, and your sidebar tree from src/nav.ts. Site & Shell Config (src/docs.config.ts) Keep src/docs.config.ts pure TypeScript (no .vue imports) so Node build scripts can read site.baseUrl and search overrides directly. Adding a New Page Create a new .vue file under src/pages/. Add its entry to src/nav.ts (for sidebar & search). Register its lazy import in src/router.ts. Run pnpm run build && pnpm run search:refresh."
+    },
+    {
+      "id": "docs",
+      "title": "Documentation",
+      "route": "/docs",
+      "icon": "book-open-text",
+      "keywords": [
+        "docs",
+        "documentation",
+        "guides",
+        "reference"
+      ],
+      "category": "Overview",
+      "tab": "pages",
+      "tabTitle": "Overview",
+      "headings": [
+        "Documentation",
+        "Guides",
+        "Reference"
+      ],
+      "bodyText": "Documentation Explore setup guides and live component references built on the reusable VD3 documentation shell. GuidesGetting Started GuideClone the template, install dependencies, and run your local dev server.Configuration GuideCustomize site metadata, dock links, sidebar modes, and navigation.Theming & Fonts GuideConfigure split light/dark primaries, neutral scales, and bundled WOFF2 fonts. ReferenceComponents Example ReferenceLive interactive @vanduo-oss/vd3 component demos with copyable snippets.Layout Patterns ReferenceGrid, stack, glass card, and cross-link patterns for documentation pages."
+    },
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "route": "/guides/getting-started",
+      "icon": "rocket-launch",
+      "keywords": [
+        "install",
+        "setup",
+        "quickstart",
+        "clone",
+        "vite-ssg"
+      ],
+      "category": "Guides",
+      "tab": "documentation",
+      "tabTitle": "Documentation",
+      "headings": [
+        "Getting Started",
+        "1. Install and run locally",
+        "2. Build static HTML and search index",
+        "Next Steps"
+      ],
+      "bodyText": "Getting Started This template gives you a complete Vue 3 + vite-ssg documentation site powered by @vanduo-oss/vd3, with zero external theme packages required. You own every file locally. 1. Install and run locally Requires Node.js 26+ and pnpm 10+ (via corepack enable). 2. Build static HTML and search indexpnpm run build prerenders all routes from src/router.ts into dist/, then generates dist/sitemap.xml and dist/search/search-index.json. Next StepsConfiguration NextEdit src/docs.config.ts, src/brand.ts, and src/nav.ts for your project.Components Example ReferenceSee interactive @vanduo-oss/vd3 demos inside a documentation page."
+    },
+    {
+      "id": "home",
+      "title": "Home",
+      "route": "/",
+      "icon": "house",
+      "keywords": [
+        "home",
+        "overview",
+        "docs"
+      ],
+      "category": "Overview",
+      "tab": "pages",
+      "tabTitle": "Overview",
+      "headings": [
+        "Project Docs",
+        "Static SSG & Search",
+        "Live Theme Studio",
+        "Pure Vue SFC Pages"
+      ],
+      "bodyText": "Vue 3 + vite-ssgProject DocsFast, accessible static documentation powered by Vue 3, vite-ssg, and @vanduo-oss/vd3.Static SSG & SearchPrerenders every route with vite-ssg and builds a canonical Fuse.js search index and sitemap.xml straight from dist/.Live Theme StudioIncludes split light/dark primaries, 24 Open Color & Fibonacci hues, bundled WOFF2 fonts, and a theme-reactive favicon.Pure Vue SFC PagesAuthor documentation in standard .vue components with live interactive demos, DocCodeSnippet tabs, and full TypeScript safety."
+    },
+    {
+      "id": "layout-patterns",
+      "title": "Layout Patterns",
+      "route": "/reference/layouts",
+      "icon": "layout",
+      "keywords": [
+        "grid",
+        "stack",
+        "cards",
+        "guide links"
+      ],
+      "category": "Reference",
+      "tab": "documentation",
+      "tabTitle": "Documentation",
+      "headings": [
+        "Layout Patterns",
+        "Three-Column Card Grid",
+        "Related Pages"
+      ],
+      "bodyText": "Layout Patterns Combine VD3 responsive grid classes with GuideLinkCards for clean, accessible documentation layouts. Three-Column Card GridOneTwoThree Related PagesGetting Started GuideInstall and run the starter locally.Components Example ReferenceInteractive component showcase."
+    },
+    {
+      "id": "theming",
+      "title": "Theming & Fonts",
+      "route": "/guides/theming",
+      "icon": "palette",
+      "keywords": [
+        "theme",
+        "dark mode",
+        "tokens",
+        "fonts",
+        "customizer"
+      ],
+      "category": "Guides",
+      "tab": "documentation",
+      "tabTitle": "Documentation",
+      "headings": [
+        "Theming & Fonts",
+        "Split Light & Dark Defaults"
+      ],
+      "bodyText": "Theming & Fonts The site dock ships with a live Theme Switcher (System / Light / Dark) and the Oola Studio VdThemeCustomizer supporting 24 primary hues, split light/dark defaults, neutral palettes, border radius, motion mode, and bundled WOFF2 fonts. Split Light & Dark Defaults Configure your first-visit defaults in src/docs.config.ts. Bundled WOFF2 fonts live in public/fonts/ so font switching works completely offline."
+    }
+  ]
+}

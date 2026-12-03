@@ -1,0 +1,8 @@
+# Third-Party Licenses
+
+This starter template bundles open-source font files under `public/fonts/` and consumes `@vanduo-oss/vd3`:
+
+- **Nunito, Ubuntu, Open Sans, Lato, Michroma, Audiowide, JetBrains Mono, Zen Dots** (`public/fonts/`):
+  Licensed under the SIL Open Font License 1.1 / Ubuntu Font License 1.0 / Apache License 2.0.
+- **@vanduo-oss/vd3** (including Open Color and Phosphor Icons):
+  Licensed under the MIT License (see `@vanduo-oss/vd3` package `THIRD-PARTY-LICENSES`).

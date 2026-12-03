@@ -1,0 +1,60 @@
+import { defineConfig, type Plugin } from "vite";
+import vue from "@vitejs/plugin-vue";
+import { readFileSync } from "node:fs";
+import { fileURLToPath, URL } from "node:url";
+
+const APP_VERSION = JSON.parse(
+  readFileSync(
+    fileURLToPath(new URL("./package.json", import.meta.url)),
+    "utf8",
+  ),
+).version as string;
+
+const docsAppVue = fileURLToPath(new URL("./src/App.vue", import.meta.url));
+
+/**
+ * Vite's dep scanner (`extractImportPaths`) regex-lifts `import '…'` lines
+ * out of `<script lang="ts">`, including ones that only live inside
+ * template-literal guide snippets. During `options.scan` only, map `./App.vue`
+ * snippet false-positives to the real app shell.
+ */
+function stubSnippetAppVueDuringDepScan(): Plugin {
+  return {
+    name: "vd3-docs-template:stub-snippet-app-vue-during-dep-scan",
+    enforce: "pre",
+    resolveId(id, _importer, options) {
+      if (!options?.scan) return;
+      if (id === "./App.vue") return docsAppVue;
+    },
+  };
+}
+
+export default defineConfig({
+  base: process.env.VITE_BASE ?? "/",
+  plugins: [stubSnippetAppVueDuringDepScan(), vue()],
+  define: {
+    __APP_VERSION__: JSON.stringify(APP_VERSION),
+  },
+  resolve: {
+    alias: [
+      {
+        find: "@",
+        replacement: fileURLToPath(new URL("./src", import.meta.url)),
+      },
+    ],
+    dedupe: ["vue", "pinia", "@vanduo-oss/vd3"],
+  },
+  optimizeDeps: {
+    entries: ["index.html"],
+    exclude: ["@vanduo-oss/vd3"],
+    include: ["fuse.js"],
+  },
+  ssr: {
+    // SSG must transform @vanduo-oss/vd3 .vue components during prerender.
+    noExternal: ["@vanduo-oss/vd3"],
+  },
+  build: {
+    target: "es2020",
+    cssCodeSplit: true,
+  },
+});

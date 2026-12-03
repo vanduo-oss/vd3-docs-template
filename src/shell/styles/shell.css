@@ -1,0 +1,3975 @@
+/* Reusable docs shell stylesheet (synced from docs-shell-template). */
+
+/* ── Custom Font Faces ───────────────────────────── */
+@font-face {
+  font-family: Lato;
+  src: url("/fonts/lato/Lato-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Michroma;
+  src: url("/fonts/michroma/michroma-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Theme-customizer faces. vd3 no longer bundles these files. */
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/nunito/nunito-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/nunito/nunito-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/nunito/nunito-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/nunito/nunito-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ubuntu;
+  src: url("/fonts/ubuntu/ubuntu-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ubuntu;
+  src: url("/fonts/ubuntu/ubuntu-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ubuntu;
+  src: url("/fonts/ubuntu/ubuntu-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/open-sans/open-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/open-sans/open-sans-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/open-sans/open-sans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Lato;
+  src: url("/fonts/lato/lato-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/jetbrains-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/jetbrains-mono-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zen Dots";
+  src: url("/fonts/zen-dots/zen-dots-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Audiowide;
+  src: url("/fonts/audiowide/audiowide-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Custom Font Tokens ─────────────────────────── */
+[data-font="lato"] {
+  --vd-font-family-sans: "Lato", -apple-system, blinkmacsystemfont, sans-serif;
+}
+
+[data-font="nunito"] {
+  --vd-font-family-sans:
+    "Nunito", -apple-system, blinkmacsystemfont, sans-serif;
+  --vd-font-family-base: var(--vd-font-family-sans);
+}
+
+/* ── Global ─────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  background-color: var(--vd-bg-primary);
+
+  /* 15.3px at a 16px browser root: the previous 17px (106.25%) seen at 90%
+     browser zoom. Scales rem tokens site-wide. CSS zoom is not used so a
+     visitor's own zoom stays independent. */
+  font-size: 95.625%;
+
+  --vd-font-family-base: var(--vd-font-family-sans);
+
+  font-family: var(--vd-font-family-sans);
+
+  /* Docs shell chrome — rem at 16px baseline, scales with font-size above.
+     Offsets clear the fixed site dock (data-docs-dock) instead of a top navbar.
+     Mobile default; desktop compact tokens apply from 768px up. */
+  --docs-dock-clearance: 5.5rem;
+  --docs-dock-edge-pad-bottom: 0;
+  --docs-dock-edge-pad-left: 0;
+  --docs-dock-edge-pad-right: 0;
+  --docs-main-offset: 1rem;
+  --docs-sticky-offset: 1rem;
+
+  /* Sticky affix under the floating pill: main-offset clears the capsule,
+     +0.5rem is a small intentional gap (a 64px offset assumed a full-bleed bar). */
+  --docs-affix-offset: calc(var(--docs-main-offset) + 0.5rem);
+  --docs-scroll-loader-top: 6rem; /* was 96px */
+  --docs-scroll-loader-top-sm: 5.25rem; /* was 84px */
+  --docs-hero-mobile-padding-top: 6.5rem; /* was 104px */
+  --docs-sidebar-tablet-max-offset: 9.375rem; /* was 150px */
+  --docs-main-min-height-offset: 12.5rem; /* was 200px */
+  --docs-mobile-nav-extra: 3.75rem; /* was 60px */
+}
+
+/* Override package theme text tokens without overriding font preferences. */
+html:root {
+  --vd-text-secondary: color-mix(
+    in srgb,
+    var(--vd-text-primary) 90%,
+    var(--vd-bg-primary)
+  );
+  --vd-text-muted: color-mix(
+    in srgb,
+    var(--vd-text-primary) 82%,
+    var(--vd-bg-primary)
+  );
+  --vd-color-muted: var(--vd-text-muted);
+}
+
+html[data-docs-dock="bottom"],
+html:not([data-docs-dock]) {
+  --docs-main-offset: 1rem;
+  --docs-sticky-offset: 1rem;
+  --docs-dock-edge-pad-bottom: var(--docs-dock-clearance);
+}
+
+html[data-docs-dock="top"] {
+  --docs-main-offset: var(--docs-dock-clearance);
+  --docs-sticky-offset: var(--docs-dock-clearance);
+  --docs-dock-edge-pad-top: var(--docs-dock-clearance);
+  --docs-dock-edge-pad-bottom: 0;
+}
+
+html[data-docs-dock="left"],
+html[data-docs-dock="right"] {
+  /* Match fixed dock footprint (height + inset) plus a small gap so content
+     is pushed aside instead of sitting under the vertical pill. */
+  --docs-dock-clearance: calc(
+    var(--vd-dock-height) + var(--vd-dock-inset) + 0.5rem
+  );
+}
+
+html[data-docs-dock="left"] {
+  --docs-main-offset: 1rem;
+  --docs-sticky-offset: 1rem;
+  --docs-dock-edge-pad-left: var(--docs-dock-clearance);
+  --docs-dock-edge-pad-bottom: 0;
+}
+
+html[data-docs-dock="right"] {
+  --docs-main-offset: 1rem;
+  --docs-sticky-offset: 1rem;
+  --docs-dock-edge-pad-right: var(--docs-dock-clearance);
+  --docs-dock-edge-pad-bottom: 0;
+}
+
+/* Desktop site dock footprint — compact strip keeps the live 5.5rem clearance. */
+@media (min-width: 768px) {
+  :root {
+    --vd-site-dock-height: 4.375rem;
+    --vd-site-dock-inset: 0.75rem;
+    --docs-dock-clearance: calc(
+      var(--vd-site-dock-height) + var(--vd-site-dock-inset) + 0.375rem
+    );
+  }
+
+  html[data-docs-dock="left"],
+  html[data-docs-dock="right"] {
+    --docs-dock-clearance: calc(
+      var(--vd-site-dock-height) + var(--vd-site-dock-inset) + 0.375rem
+    );
+  }
+}
+
+/* Fullscreen demo stages: inset from fixed site dock on every edge. */
+.docs-stage-fullscreen {
+  position: fixed;
+  inset: var(--docs-dock-edge-pad-top, 0) var(--docs-dock-edge-pad-right, 0)
+    var(--docs-dock-edge-pad-bottom, 0) var(--docs-dock-edge-pad-left, 0);
+  margin: 0;
+  border-radius: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--vd-bg-primary);
+}
+
+.docs-stage-fullscreen .docs-stage-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+body,
+#app,
+.vd-app {
+  overscroll-behavior-y: none;
+  background-color: var(--vd-bg-primary);
+  font-family: var(--vd-font-family-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+p,
+li,
+button,
+input,
+textarea,
+select,
+.vd-btn,
+.vd-nav-link,
+.vd-card,
+.vd-table {
+  font-family: inherit;
+}
+
+/* Shell chrome — medium+ weights, slightly larger nav */
+.vd-navbar .vd-nav-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Package typography sets `li { margin-bottom: 0.25em }`. That leftover
+   margin inflates the absolutely positioned desktop nav and parks the
+   links above the brand/icon center line. */
+.vd-navbar-nav > li {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .vd-navbar .vd-navbar-nav {
+    top: 50%;
+
+    /* +1px optical: cap-height Latin + Phosphor sit high in their em boxes */
+    transform: translate(-50%, calc(-50% + 1px));
+  }
+}
+
+.vd-text-muted,
+.vd-text-secondary {
+  font-weight: 500;
+}
+
+/* Shell navbar frost / float: shipped by @vanduo-oss/vd3
+   (`.vd-navbar-glass` + `.vd-navbar-float`). Docs keeps chrome specifics
+   (nav weight, Michroma brand, search/theme actions) plus optical
+   vertical alignment of the shell row. */
+
+/* Docs preview (not a library publish):
+   - radius: page default surface (html data-radius 0.5 → --vd-radius-fib-8)
+     instead of the library capsule
+   - height: ~72px via equal padding + a ~50px content row
+     (overrides library 0.65rem / 0.85rem optical pad + 3.4375rem min-height).
+     Float inset unchanged. */
+.vd-navbar-float {
+  --vd-navbar-float-radius: var(--vd-radius-fib-8);
+  --vd-navbar-height: 3.125rem; /* ~50px content row at 16px; ~53px at docs 17px */
+
+  box-sizing: border-box;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* ── Docs scrollbars (theme-aware, both schemes) ───
+   Custom styles for light + dark so WebKit/Blink do not fall back to the
+   native light-mode track (dark fill + white outline). Track stays
+   transparent; thumb uses token mixes that adapt with the scheme.
+   Token vars live on the shared :root block below. */
+:root,
+:root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--docs-scrollbar-thumb) var(--docs-scrollbar-track);
+}
+
+:root::-webkit-scrollbar,
+:root *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+:root::-webkit-scrollbar-track,
+:root *::-webkit-scrollbar-track {
+  background: var(--docs-scrollbar-track);
+  border: none;
+  box-shadow: none;
+}
+
+:root::-webkit-scrollbar-thumb,
+:root *::-webkit-scrollbar-thumb {
+  background: var(--docs-scrollbar-thumb);
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+:root::-webkit-scrollbar-thumb:hover,
+:root *::-webkit-scrollbar-thumb:hover {
+  background: color-mix(
+    in srgb,
+    var(--docs-scrollbar-thumb) 82%,
+    var(--vd-text-primary)
+  );
+}
+
+[data-theme="dark"] {
+  --vd-bg-primary: var(--vd-charcoal-9);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --vd-bg-primary: var(--vd-charcoal-9);
+  }
+}
+
+/* Dark + ink: lift brand marks without overriding the component color contract. */
+html[data-theme="dark"][data-primary="black"] {
+  --vd-brand-accent: var(--vd-primary-3);
+  --vd3-mark-inner-light: var(--vd-primary-2);
+  --vd3-mark-inner-dark: var(--vd-primary-4);
+  --vd3-mark-outer-fill: color-mix(
+    in srgb,
+    var(--vd-primary-3) 85%,
+    var(--vd-primary-5)
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-primary="black"] {
+    --vd-brand-accent: var(--vd-primary-3);
+    --vd3-mark-inner-light: var(--vd-primary-2);
+    --vd3-mark-inner-dark: var(--vd-primary-4);
+    --vd3-mark-outer-fill: color-mix(
+      in srgb,
+      var(--vd-primary-3) 85%,
+      var(--vd-primary-5)
+    );
+  }
+}
+
+/* ── Brand mark tokens (track active data-primary) ── */
+:root {
+  --docs-scrollbar-thumb: color-mix(
+    in srgb,
+    var(--vd-text-secondary) 38%,
+    var(--vd-bg-primary)
+  );
+  --docs-scrollbar-track: transparent;
+  --vd-brand-accent: var(--vd-primary-8);
+
+  /* Brand wordmark text ("VD3 UI" hero title) follows the active primary. */
+  --docs-brand-cyan-text: var(--vd-primary-7);
+  --docs-brand-ui-text: var(--vd-primary-9);
+
+  /* Ink (untinted) mark greys — shared by the site dock fallback and the
+     light-mode hero so both marks read the same. */
+  --docs-ink-mark-light: #a1a1aa;
+  --docs-ink-mark-dark: #71717a;
+  --docs-ink-mark-outer: #8a9199;
+  --vd3-mark-inner-light: var(--vd-brand-accent);
+  --vd3-mark-inner-dark: var(--vd-primary-9);
+  --vd3-mark-outer-fill: color-mix(
+    in srgb,
+    var(--vd-primary-7) 85%,
+    var(--vd-primary-9)
+  );
+}
+
+/* Signature palettes keep their lockup colors on light. */
+:root[data-primary="cyan"] {
+  --docs-brand-cyan-text: #176e69;
+  --docs-brand-ui-text: #184f51;
+}
+
+:root[data-primary="black"] {
+  --docs-brand-cyan-text: #111827;
+  --docs-brand-ui-text: #374151;
+}
+
+:root[data-theme="dark"] {
+  --docs-brand-cyan-text: var(--vd-primary-4);
+  --docs-brand-ui-text: var(--vd-primary-1);
+}
+
+:root[data-theme="dark"][data-primary="cyan"] {
+  --docs-brand-cyan-text: #56d4ca;
+  --docs-brand-ui-text: #d5fff8;
+}
+
+:root[data-theme="dark"][data-primary="black"] {
+  --docs-brand-cyan-text: #e5e7eb;
+  --docs-brand-ui-text: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --docs-brand-cyan-text: var(--vd-primary-4);
+    --docs-brand-ui-text: var(--vd-primary-1);
+  }
+
+  :root:not([data-theme])[data-primary="cyan"] {
+    --docs-brand-cyan-text: #56d4ca;
+    --docs-brand-ui-text: #d5fff8;
+  }
+
+  :root:not([data-theme])[data-primary="black"] {
+    --docs-brand-cyan-text: #e5e7eb;
+    --docs-brand-ui-text: #fff;
+  }
+}
+
+.vd3-mark {
+  transition: filter 0.35s ease;
+}
+
+.vd-brand-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Glow on larger static marks only — at navbar size it reads as a hard box edge */
+.vd-brand-mark-lg .vd3-mark {
+  filter: drop-shadow(0 0 0.35rem var(--vd-color-primary-alpha-30));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-brand,
+  .vd3-mark {
+    transition: none;
+  }
+
+  .vd-brand-mark-lg .vd3-mark {
+    filter: none;
+  }
+}
+
+.vd-navbar-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* Michroma — navbar brand and hero title (home page only) */
+.vd-navbar-brand-wrap > a {
+  font-family: Michroma, sans-serif;
+  text-transform: none;
+}
+
+#home .hero-title {
+  font-family: Michroma, sans-serif;
+  text-transform: none;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  text-align: center;
+  overflow: visible;
+}
+
+#home .hero-title-brand,
+#about .hero-title-brand {
+  font-family: Michroma, sans-serif;
+}
+
+#home .hero-title-brand {
+  font-size: 1.2em;
+}
+
+.about-intro-logo-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  width: calc(
+    8.125rem * var(--vd3-mark-view-size-ratio, 1.193) *
+      var(--vd3-mark-stage-scale, 1.85)
+  );
+  height: calc(
+    8.125rem * var(--vd3-mark-view-size-ratio, 1.193) *
+      var(--vd3-mark-stage-scale, 1.85)
+  );
+}
+
+#about .about-intro-brand .vd3-mark {
+  width: 8.125rem;
+  height: 8.125rem;
+  display: block;
+  flex-shrink: 0;
+  transform: translateY(-0.04em);
+  margin-inline-end: -1.375rem;
+}
+
+@media (max-width: 767.98px) {
+  #about .about-intro-brand .vd3-mark {
+    margin-inline-end: 0;
+    transform: none;
+  }
+}
+
+.hero-title-brand {
+  font-weight: 400;
+  line-height: 1;
+  color: var(--docs-brand-cyan-text);
+  transition: color 0.35s ease;
+}
+
+.hero-title-ui {
+  font-family: inherit;
+  color: var(--docs-brand-ui-text);
+}
+
+.hero-title-text {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.3em;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-title-logo-wrap {
+  display: inline-flex;
+  flex-shrink: 0;
+
+  /* Optical gap: stage scale (1.85) + padded viewBox (-100 -100 922 1100)
+   * leave empty space past the ink; pull "vd3" toward the spheres. */
+  margin-right: 0;
+  margin-inline-end: -1.5em;
+  transform: translateY(-0.1em);
+  overflow: visible;
+}
+
+/*
+ * Home hero: wrap matches painted ink (viewBox spheres ~631×573 of 922×1100),
+ * then 1.2× so the mark sits larger than the copy block it stays centered with.
+ * Stage scales by 1100/573 so the spheres fill the wrap, not the pad.
+ */
+#home .hero-title-logo-wrap {
+  position: relative;
+  height: calc(var(--hero-copy-height) * 1.2);
+  width: calc(var(--hero-copy-height) * 631 / 573 * 1.2);
+  margin-inline-end: 1.1em;
+  transform: none;
+  overflow: visible;
+}
+
+.hero-title-logo-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+
+  /* Square stage — room for pulse/scale/glow/shadow bleed beyond diagonal fit */
+  width: calc(
+    2.5em * var(--vd3-mark-view-size-ratio, 1.193) *
+      var(--vd3-mark-stage-scale, 1.85)
+  );
+  height: calc(
+    2.5em * var(--vd3-mark-view-size-ratio, 1.193) *
+      var(--vd3-mark-stage-scale, 1.85)
+  );
+}
+
+#home .hero-title-logo-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% * 1100 / 573);
+  height: calc(100% * 1100 / 573);
+  transform: translate(-50%, -50%);
+}
+
+#home .hero-title-logo-stage .vd3-mark {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0.25em 0.08em rgb(0 0 0 / 16%))
+    drop-shadow(0 0.5em 0.55em rgb(0 0 0 / 11%));
+}
+
+#home .hero-title .hero-title-text {
+  text-shadow:
+    0 0.14em 0.06em rgb(0 0 0 / 16%),
+    0 0.32em 0.35em rgb(0 0 0 / 11%);
+}
+
+.vd-navbar-brand-wrap > a.vd-navbar-brand-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0;
+  transform: translateY(1px);
+}
+
+.vd-navbar-brand-wrap > a.vd-navbar-brand-link .hero-title-text {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+
+  /* Michroma sits slightly high in the em box vs icon optical centers */
+  transform: translateY(0.04em);
+}
+
+.vd-navbar-brand-wrap > a.vd-navbar-brand-link .hero-title-brand {
+  line-height: 1;
+  display: inline-block;
+  transform: none;
+}
+
+/*
+ * Nav mark: padded hero viewBox (-100 -100 922 1100) leaves the ink ~666/1100
+ * of the box. 2.25rem restores ~1.38rem perceived mark next to "vd3" text.
+ */
+.vd-navbar-brand-wrap a.vd-navbar-brand-link .vd-brand-mark-nav {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.vd-navbar-brand-wrap a.vd-navbar-brand-link .vd-brand-mark-nav .vd3-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 0;
+  margin-inline-end: -0.35rem;
+  display: block;
+  flex-shrink: 0;
+
+  /* ViewBox is taller than the spheres; visual mass sits high (two upper
+     lobes vs one lower). 0.1em drops ink onto the chrome center line. */
+  transform: translateY(0.1em);
+}
+
+.vd-footer-brand {
+  display: inline-flex;
+  align-items: center;
+
+  /* Optical gap: SVG viewBox padding eats most of this; keep CSS gap small */
+  gap: 0.1rem;
+}
+
+/* Same padded-asset compensation as navbar (prior 2rem max-height × 1100/666). */
+.vd-footer-brand .vd-brand-mark-lg .vd3-mark {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: block;
+  flex-shrink: 0;
+  transform: translateY(-0.04em);
+
+  /* Pull text toward ink — asset viewBox (-100 -100 922 1100) pads the mark */
+  margin-inline-end: -0.55rem;
+}
+
+.vd-footer-brand-title {
+  font-family: Michroma, sans-serif;
+  text-transform: none;
+  font-weight: 400;
+  font-size: calc(var(--vd-font-size-xl) * 1.25);
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.vd-footer-brand-title .hero-title-text {
+  align-items: baseline;
+}
+
+.vd-lt-flag-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.vd-lt-flag-link img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* Park fully off-canvas — `top: -40px` left a ~1.5px primary stripe in-view
+   because the padded link is taller than the offset. */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  background: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Keep tooltips measurable while hidden — `display:none` zeros getBoundingClientRect
+   and makes useTooltips place top/left tips as if they had no size (they then grow
+   the wrong direction and look off-center). Package already uses opacity until .is-visible. */
+.vd-tooltip:not(.is-visible) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ── Hero title mobile alignment ───────────────────── */
+@media (max-width: 600px) {
+  .hero-title {
+    flex-direction: column !important;
+    align-items: center !important;
+    line-height: 1;
+    gap: 0.5rem;
+  }
+
+  .hero-title .hero-title-logo-wrap {
+    transform: none !important;
+    margin-right: 0 !important;
+    margin-inline-end: 0 !important;
+    margin-bottom: 0;
+  }
+
+  /* Stage is 1100/573 of the wrap and centered, so the stacked title paints
+     the mark over the wordmark. Shift up by half that excess, then a little
+     more so the mark's drop shadow clears the letters. */
+  #home .hero-title-logo-stage {
+    transform: translate(
+      -50%,
+      calc(-50% - (1 - 573 / 1100) / 2 * 100% - 0.65rem)
+    );
+  }
+
+  .hero-title .hero-title-brand {
+    line-height: 1;
+  }
+
+  .hero-title-text {
+    align-items: center;
+  }
+
+  .hero-cta-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Docs layout ────────────────────────────────── */
+section {
+  padding: 2rem 0;
+  scroll-margin-top: calc(var(--docs-sticky-offset) + 0.5rem);
+  border-bottom: none;
+}
+
+section:first-of-type {
+  padding-top: 1rem;
+}
+
+section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.demo-card {
+  margin-bottom: 2rem;
+}
+
+/*
+ * Button loading spinner centering (vd3 1.2.2 compensate).
+ * Package centers with top/left: 50% + margin: -0.5em, but the spinner inherits
+ * the button line-height and the ring reads low in demos. Re-center with the
+ * independent `translate` property (composes with the rotate animation) and pin
+ * line-height. Slight -1px optical nudge matches label cap-height. Drop when
+ * vd3 ships equivalent rules.
+ */
+.vd-btn.is-loading::after,
+.vd-btn.is-loading .vd-btn-spinner {
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  line-height: 0;
+  translate: -50% calc(-50% - 1px);
+}
+
+.dropdown-demo-card .vd-card-body {
+  min-height: 20rem;
+  align-items: flex-start !important;
+}
+
+/*
+ * Breadcrumb separators (vd3 1.3.0 compensate).
+ * Package variant classes paint `::before` on the <ol>, which leads the
+ * first item (`/ Home / …`). Between-item `li + li::before` already exists
+ * but always used "/" because the variant never set --vd-breadcrumb-separator.
+ * Kill the list pseudo and set the token so separators sit only between
+ * items. Also collapse stacked nav+ol box spacing and leftover `li` margin
+ * in the Breadcrumb demos. Drop when vd3 ships equivalent rules.
+ */
+.vd-breadcrumb-separator-slash::before,
+.vd-breadcrumb-separator-chevron::before,
+.vd-breadcrumb-separator-arrow::before,
+.vd-breadcrumb-separator-dot::before,
+.vd-breadcrumb-separator-pipe::before {
+  content: none;
+}
+
+.vd-breadcrumb-separator-slash {
+  --vd-breadcrumb-separator: "/";
+}
+
+.vd-breadcrumb-separator-chevron {
+  --vd-breadcrumb-separator: "›";
+}
+
+.vd-breadcrumb-separator-arrow {
+  --vd-breadcrumb-separator: "→";
+}
+
+.vd-breadcrumb-separator-dot {
+  --vd-breadcrumb-separator: "·";
+}
+
+.vd-breadcrumb-separator-pipe {
+  --vd-breadcrumb-separator: "|";
+}
+
+.vd-breadcrumbs:has(> .vd-breadcrumb) {
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.vd-breadcrumb-item {
+  margin-bottom: 0;
+}
+
+.vd-breadcrumb-item svg,
+.vd-breadcrumb-item i {
+  margin-right: 0.25rem;
+  vertical-align: middle;
+}
+
+#breadcrumbs .vd-breadcrumb {
+  margin-bottom: 0;
+}
+
+#demo-breadcrumb-separators .vd-card-body > div:last-child {
+  margin-bottom: 0;
+}
+
+.demo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  color: var(--vd-color-primary);
+}
+
+.demo-card .vd-card-header h3,
+.demo-card .vd-card-header h6 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--vd-color-primary);
+}
+
+.demo-card .vd-card-body h3,
+.demo-card .vd-card-body h4:not(.vd-footer-heading) {
+  color: var(--vd-color-primary);
+}
+
+.demo-title i {
+  font-size: 1.25em;
+  color: var(--vd-color-primary);
+}
+
+.demo-title code {
+  font-size: 0.5em;
+  vertical-align: middle;
+  margin-left: auto;
+}
+
+/* ── Theme Switcher & Customizer Demos ──────────── */
+#theme-switcher {
+  content-visibility: visible;
+}
+
+.demo-card:has(.vd-dropdown.is-open) {
+  position: relative;
+  z-index: 20;
+}
+
+.demo-card:has(.vd-dropdown.is-open) .vd-card-body {
+  overflow: visible;
+}
+
+/* ── Sidebar ────────────────────────────────────── */
+.doc-sidebar {
+  position: sticky;
+  top: var(--docs-sticky-offset);
+  height: calc(
+    100vh - var(--docs-main-offset) - var(--docs-view-stack-gap, 0px)
+  );
+  overflow-y: auto;
+  padding-right: 0.5rem;
+
+  --doc-sidebar-title-align-fudge: 0px;
+
+  /* Align morph toggle vertical center with first h5.demo-title (40px btn vs section title) */
+  padding-top: calc(1rem - 2.5px + var(--doc-sidebar-title-align-fudge));
+
+  --doc-sidebar-header-gap: 1rem;
+
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  --doc-tabs-height: 0px;
+}
+
+[data-theme="dark"] .doc-sidebar-filter {
+  border-color: color-mix(in srgb, var(--vd-border-color) 82%, transparent);
+}
+
+[data-theme="dark"] .doc-sidebar-filter:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--vd-color-primary) 48%,
+    var(--vd-border-color)
+  );
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--vd-color-primary) 30%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .doc-sidebar-filter {
+    border-color: color-mix(in srgb, var(--vd-border-color) 82%, transparent);
+  }
+
+  :root:not([data-theme]) .doc-sidebar-filter:focus-within {
+    border-color: color-mix(
+      in srgb,
+      var(--vd-color-primary) 48%,
+      var(--vd-border-color)
+    );
+    box-shadow: 0 0 0 2px
+      color-mix(in srgb, var(--vd-color-primary) 30%, transparent);
+  }
+}
+
+/* ── Water Morph Toggle (docs-specific layout) ─ */
+
+.doc-water-toggle-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  margin-bottom: 0;
+  padding: 0 0 0.25rem;
+}
+
+.doc-water-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1rem;
+  border: none;
+  border-radius: var(--vd-btn-border-radius);
+  background: transparent;
+  color: var(--vd-color-primary);
+  min-height: 2.5rem;
+  transition: background 0.2s ease;
+  box-shadow: none;
+}
+
+.doc-water-toggle:hover {
+  background: color-mix(in srgb, var(--vd-color-primary) 10%, transparent);
+}
+
+.doc-water-toggle:focus-visible {
+  outline: 2px solid
+    color-mix(in srgb, var(--vd-color-primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.doc-water-icon {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.doc-water-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.doc-sidebar .doc-nav {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.doc-nav-list {
+  list-style: none;
+  padding: 0 0 4rem;
+  margin: 0;
+}
+
+.doc-nav-section {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--vd-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 0.8125rem;
+  margin-top: 1rem;
+}
+
+.doc-nav-section:first-child {
+  margin-top: 0;
+}
+
+.doc-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0.8125rem;
+  color: var(--vd-text-primary);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  border-left: 2px solid transparent;
+  border-radius: var(--vd-btn-border-radius);
+  transition: all 0.2s ease;
+}
+
+.doc-nav-link-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.doc-nav-link:hover,
+.doc-nav-link:focus {
+  color: var(--vd-color-primary);
+  background-color: var(--vd-bg-secondary);
+  text-decoration: none;
+}
+
+.doc-nav-link.active {
+  color: var(--vd-color-primary);
+  border-left-color: var(--vd-color-primary);
+  font-weight: 700;
+}
+
+.doc-nav-link.is-navigating {
+  color: var(--vd-color-primary);
+  background-color: var(--vd-bg-secondary);
+  opacity: 0.9;
+}
+
+.doc-nav-link i {
+  font-size: 1.1em;
+  margin-right: 0.375rem;
+}
+
+/* ── Sidebar inline filter ──────────────────────── */
+.doc-sidebar-filter {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: var(--doc-sidebar-header-gap) 0 0.75rem 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--vd-border-color) 65%, transparent);
+  border-radius: var(--vd-input-border-radius, var(--vd-btn-border-radius));
+  background: transparent;
+  flex-shrink: 0;
+
+  /* Keep filter visible at top of sidebar during page scroll */
+  position: sticky;
+  top: var(--doc-tabs-height, 0);
+  z-index: 10;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.doc-sidebar-filter:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--vd-color-primary) 55%,
+    var(--vd-border-color)
+  );
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--vd-color-primary) 22%, transparent);
+}
+
+.doc-sidebar-filter-icon {
+  position: absolute;
+  left: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vd-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+  transition: color 0.2s ease;
+}
+
+.doc-sidebar-filter:focus-within .doc-sidebar-filter-icon {
+  color: var(--vd-color-primary);
+}
+
+input.doc-sidebar-filter-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--vd-input-padding-y, 0.5rem) var(--vd-input-padding-x, 0.75rem);
+  padding-left: 2rem;
+  font-size: var(--vd-font-size-sm);
+  line-height: var(--vd-line-height-normal, 1.5);
+  color: var(--vd-text-primary);
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  outline: none;
+  box-shadow: none;
+  appearance: none;
+  transition: none;
+}
+
+input.doc-sidebar-filter-input:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+input.doc-sidebar-filter-input::placeholder {
+  color: var(--vd-text-muted);
+  opacity: 1;
+}
+
+input.doc-sidebar-filter-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.doc-sidebar-filter-no-results {
+  padding: 0.375rem 0.8125rem;
+  font-size: var(--vd-font-size-sm);
+  color: var(--vd-text-muted);
+  font-style: italic;
+}
+
+/* ── Mobile TOC toggle ───────────────────────────── */
+.doc-sidebar-toggle {
+  display: none;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--vd-bg-secondary);
+  border: 1px solid var(--vd-border-color);
+  border-radius: var(--vd-btn-border-radius);
+  cursor: pointer;
+  font-size: var(--vd-font-size-sm);
+  color: var(--vd-text-primary);
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.doc-sidebar-toggle::after {
+  content: "\25BC";
+  float: right;
+  transition: transform 0.2s;
+}
+
+.doc-sidebar-toggle.is-open::after {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 991px) {
+  #docs-view {
+    --doc-mobile-controls-height: 3.5rem;
+  }
+
+  #docs-view .doc-content > section {
+    scroll-margin-top: calc(
+      var(--docs-sticky-offset) + var(--doc-mobile-controls-height, 0px) +
+        0.875rem
+    );
+  }
+
+  .doc-sidebar {
+    position: sticky;
+    top: var(--docs-sticky-offset);
+    height: auto;
+    max-height: calc(
+      100vh - var(--docs-sticky-offset) - var(--docs-view-stack-gap, 0px)
+    );
+    overflow: visible;
+
+    --doc-sidebar-header-gap: 0.5rem;
+
+    display: flex;
+    flex-direction: column;
+    border-right: none;
+    padding-right: 0;
+    margin-bottom: 2rem;
+    background: color-mix(in srgb, var(--vd-bg-primary) 86%, transparent);
+    backdrop-filter: blur(10px) saturate(1.25);
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    border: 1px solid
+      color-mix(in srgb, var(--vd-border-color) 58%, transparent);
+    border-radius: 0.875rem;
+    box-shadow: 0 10px 24px color-mix(in srgb, #000 12%, transparent);
+    z-index: 10;
+  }
+
+  .doc-sidebar::before {
+    content: "";
+    position: absolute;
+    top: 0.375rem;
+    left: 0.375rem;
+    right: 0.375rem;
+    height: var(--doc-mobile-controls-height, 0);
+    background: color-mix(in srgb, var(--vd-bg-primary) 84%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--vd-border-color) 60%, transparent);
+    border-radius: 0.75rem;
+    backdrop-filter: blur(9px) saturate(1.2);
+    -webkit-backdrop-filter: blur(9px) saturate(1.2);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .doc-water-toggle-wrapper,
+  .doc-sidebar-filter,
+  .doc-sidebar-toggle,
+  .doc-nav {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Filter stays on the desktop column only. The tablet card is the
+     mode switch and the contents toggle. */
+  .doc-sidebar-filter {
+    display: none;
+  }
+
+  .doc-water-toggle-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .doc-water-toggle {
+    width: calc(100% - 0.75rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .doc-sidebar-toggle {
+    display: block;
+    flex-shrink: 0;
+    width: calc(100% - 0.75rem);
+    margin: 0 auto 0.875rem;
+  }
+
+  .doc-nav {
+    display: none;
+    overflow-y: auto;
+    flex: 1;
+    max-height: calc(
+      100vh - var(--docs-sticky-offset) - var(--docs-view-stack-gap, 0px) -
+        var(--doc-tabs-height, 0px) - var(--docs-mobile-nav-extra)
+    );
+  }
+
+  .doc-nav.is-open {
+    display: block;
+    animation: vdFadeIn var(--vd-duration-normal, 233ms)
+      var(--vd-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+    margin-top: 0.375rem;
+    padding: 0.375rem 0;
+    width: calc(100% - 0.75rem);
+    margin-left: auto;
+    margin-right: auto;
+    background: color-mix(in srgb, var(--vd-bg-primary) 88%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--vd-border-color) 64%, transparent);
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 20px color-mix(in srgb, #000 12%, transparent);
+    backdrop-filter: blur(9px) saturate(1.2);
+    -webkit-backdrop-filter: blur(9px) saturate(1.2);
+  }
+}
+
+/* ── Footer tweaks ──────────────────────────────── */
+.vd-footer.vd-glass {
+  padding: var(--vd-footer-padding-y-sm) var(--vd-footer-padding-x) 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--vd-glass-border-light);
+  border-radius: 1rem 1rem 0 0;
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--vd-bg-secondary) 88%, transparent) 0%,
+      color-mix(in srgb, var(--vd-bg-primary) 92%, transparent) 100%
+    ),
+    linear-gradient(0deg, var(--vd-glass-bg-light), var(--vd-glass-bg-light));
+  box-shadow: 0 -8px 32px rgb(0 0 0 / 6%);
+}
+
+.vd-footer-made-with {
+  margin-top: 1rem;
+  padding: 1rem 0;
+}
+
+.vd-footer-bottom {
+  padding: 0.75rem 0 1rem;
+}
+
+.vd-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vd-footer-links li {
+  margin-bottom: var(--vd-spacing-5, 0.5rem);
+}
+
+.vd-footer-links li:last-child {
+  margin-bottom: 0;
+}
+
+.vd-footer-links a {
+  color: var(--vd-footer-link-color, var(--vd-text-secondary));
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.vd-footer-links a:hover {
+  color: var(--vd-footer-link-hover-color, var(--vd-color-primary));
+  text-decoration: underline;
+}
+
+@media (max-width: 767.98px) {
+  /* Beat `.vd-navbar-fixed.vd-navbar-float ~ *` (navbar-clearance pad) so
+     the footer card does not inherit ~84px of empty space above the logo. */
+  .vd-navbar-fixed.vd-navbar-float ~ .vd-footer,
+  .vd-navbar-fixed-top.vd-navbar-float ~ .vd-footer,
+  .vd-footer {
+    padding: var(--vd-spacing-5) var(--vd-spacing-8) var(--vd-spacing-6);
+    padding-top: var(--vd-spacing-5);
+  }
+
+  .vd-footer-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .vd-footer .vd-row {
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--vd-spacing-6) var(--vd-spacing-8);
+  }
+
+  /* Logo full-width; Quick Links | Resources share the next row. */
+  .vd-footer .vd-row > [class*="vd-col"]:first-child {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Shrink-wrap the pair and center it — avoids a dead gap between 50% halves. */
+  .vd-footer .vd-row > [class*="vd-col"]:nth-child(2),
+  .vd-footer .vd-row > [class*="vd-col"]:nth-child(3) {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 46%;
+  }
+
+  /* One section per column — framework :last-child clears section margin */
+  .vd-footer .vd-footer-section {
+    margin-bottom: 0;
+  }
+
+  .vd-footer .vd-row > [class*="vd-col"]:first-child .vd-footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .vd-footer .vd-row > [class*="vd-col"]:nth-child(2) .vd-footer-section,
+  .vd-footer .vd-row > [class*="vd-col"]:nth-child(3) .vd-footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .vd-footer-brand {
+    margin-bottom: 0;
+  }
+
+  .vd-footer .vd-footer-brand-title {
+    font-size: 1.25rem;
+  }
+
+  .vd-footer .vd-footer-section > h4 {
+    margin-bottom: var(--vd-spacing-5);
+    font-size: 0.875rem;
+    font-weight: var(--vd-font-weight-semibold);
+    line-height: 1.3;
+  }
+
+  .vd-footer .vd-row > [class*="vd-col"]:first-child h4 {
+    margin-bottom: 0;
+  }
+
+  .vd-footer-links li {
+    margin-bottom: 0;
+  }
+
+  .vd-footer-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .vd-footer-bottom {
+    margin-top: var(--vd-spacing-6);
+    padding: var(--vd-spacing-5) 0 0;
+  }
+
+  .vd-footer-bottom p {
+    margin-bottom: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}
+
+/* ── Global ambient gradient — all pages ──────────────────────────── */
+
+/* Lives on body with background-attachment: fixed so the orbs cover   */
+
+/* the full viewport on every route and never clip at section edges.   */
+
+/* Suppress the white specular highlight pseudo-element on home cards  */
+
+/* and footer — it reads as an unwanted white stripe over dark bgs.   */
+section#home .vd-glass::before,
+footer.vd-glass::before {
+  display: none;
+}
+
+/* Dark home + docs landing + guide links + modals: glass cards + footer share the black canvas */
+[data-theme="dark"] section#home .vd-card.vd-glass,
+[data-theme="dark"] section#docs-landing .vd-card.vd-glass,
+[data-theme="dark"] #docs-view .guide-links .vd-card.vd-glass,
+[data-theme="dark"] .guide-link,
+[data-theme="dark"] .guide-link-card,
+[data-theme="dark"] #template .vd-glass,
+[data-theme="dark"] .hero-search.vd-glass,
+[data-theme="dark"] footer.vd-footer.vd-glass {
+  --vd-glass-bg-light: var(--vd-bg-primary);
+  --vd-glass-bg-dark: var(--vd-bg-primary);
+  --vd-glass-bg-opacity: 1;
+  --vd-glass-highlight-alpha: 0;
+  --vd-card-bg: var(--vd-bg-primary);
+
+  background: var(--vd-bg-primary);
+  background-image: none;
+  border-color: var(--vd-border-color);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+[data-theme="dark"] section#home .vd-card.vd-glass::after,
+[data-theme="dark"] section#docs-landing .vd-card.vd-glass::after,
+[data-theme="dark"] #docs-view .guide-links .vd-card.vd-glass::after,
+[data-theme="dark"] .guide-link::after,
+[data-theme="dark"] .guide-link-card::after,
+[data-theme="dark"] #template .vd-glass::after,
+[data-theme="dark"] .hero-search.vd-glass::after,
+[data-theme="dark"] footer.vd-footer.vd-glass::after {
+  display: none;
+}
+
+[data-theme="dark"] section#home .vd-card.vd-glass::before,
+[data-theme="dark"] section#docs-landing .vd-card.vd-glass::before,
+[data-theme="dark"] #docs-view .guide-links .vd-card.vd-glass::before,
+[data-theme="dark"] .guide-link::before,
+[data-theme="dark"] .guide-link-card::before,
+[data-theme="dark"] #template .vd-glass::before,
+[data-theme="dark"] .hero-search.vd-glass::before {
+  display: none;
+}
+
+[data-theme="dark"] .vd-modal:not(.vd-modal-glass) .vd-modal-panel,
+[data-theme="dark"] .vd-modal:not(.vd-modal-glass) .vd-modal-content {
+  --vd-modal-bg: var(--vd-bg-primary);
+  --vd-glass-highlight-alpha: 0;
+
+  background: var(--vd-bg-primary);
+  background-image: none;
+  border-color: var(--vd-border-color);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--vd-shadow-2xl);
+}
+
+[data-theme="dark"] .vd-modal:not(.vd-modal-glass) .vd-modal-panel::before,
+[data-theme="dark"] .vd-modal:not(.vd-modal-glass) .vd-modal-panel::after {
+  display: none;
+  opacity: 0;
+}
+
+[data-theme="dark"] #docs-view .guide-link:hover,
+[data-theme="dark"] #docs-view .guide-link:focus-visible,
+[data-theme="dark"] #docs-view .guide-link-card:hover,
+[data-theme="dark"] #docs-view .guide-link-card:focus-visible {
+  border-color: rgb(var(--vd-color-primary-rgb) / 45%);
+  box-shadow: none;
+}
+
+[data-theme="dark"] section.about-intro {
+  background: var(--vd-bg-primary);
+  background-image: none;
+}
+
+[data-theme="dark"] section#home .vd-card.vd-glass.vd-glass-floating:hover,
+[data-theme="dark"]
+  section#home
+  .vd-card.vd-glass.vd-glass-floating:focus-within {
+  box-shadow: var(--vd-glass-float-shadow);
+}
+
+/* Same charcoal-flush / outline-only treatment under SYSTEM dark (no explicit
+   data-theme). Without this the home + docs-landing glass cards keep a lighter
+   glass fill in OS-dark and miss the outline look the components/guides use. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) section#home .vd-card.vd-glass,
+  :root:not([data-theme]) section#docs-landing .vd-card.vd-glass,
+  :root:not([data-theme]) #docs-view .guide-links .vd-card.vd-glass,
+  :root:not([data-theme]) .guide-link,
+  :root:not([data-theme]) .guide-link-card,
+  :root:not([data-theme]) #template .vd-glass,
+  :root:not([data-theme]) .hero-search.vd-glass,
+  :root:not([data-theme]) footer.vd-footer.vd-glass {
+    --vd-glass-bg-light: var(--vd-bg-primary);
+    --vd-glass-bg-dark: var(--vd-bg-primary);
+    --vd-glass-bg-opacity: 1;
+    --vd-glass-highlight-alpha: 0;
+    --vd-card-bg: var(--vd-bg-primary);
+
+    background: var(--vd-bg-primary);
+    background-image: none;
+    border-color: var(--vd-border-color);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  :root:not([data-theme]) section#home .vd-card.vd-glass::after,
+  :root:not([data-theme]) section#docs-landing .vd-card.vd-glass::after,
+  :root:not([data-theme]) #docs-view .guide-links .vd-card.vd-glass::after,
+  :root:not([data-theme]) .guide-link::after,
+  :root:not([data-theme]) .guide-link-card::after,
+  :root:not([data-theme]) #template .vd-glass::after,
+  :root:not([data-theme]) .hero-search.vd-glass::after,
+  :root:not([data-theme]) footer.vd-footer.vd-glass::after {
+    display: none;
+  }
+
+  :root:not([data-theme]) section#home .vd-card.vd-glass::before,
+  :root:not([data-theme]) section#docs-landing .vd-card.vd-glass::before,
+  :root:not([data-theme]) #docs-view .guide-links .vd-card.vd-glass::before,
+  :root:not([data-theme]) .guide-link::before,
+  :root:not([data-theme]) .guide-link-card::before,
+  :root:not([data-theme]) #template .vd-glass::before,
+  :root:not([data-theme]) .hero-search.vd-glass::before {
+    display: none;
+  }
+
+  :root:not([data-theme]) .vd-modal:not(.vd-modal-glass) .vd-modal-panel,
+  :root:not([data-theme]) .vd-modal:not(.vd-modal-glass) .vd-modal-content {
+    --vd-modal-bg: var(--vd-bg-primary);
+    --vd-glass-highlight-alpha: 0;
+
+    background: var(--vd-bg-primary);
+    background-image: none;
+    border-color: var(--vd-border-color);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: var(--vd-shadow-2xl);
+  }
+
+  :root:not([data-theme])
+    .vd-modal:not(.vd-modal-glass)
+    .vd-modal-panel::before,
+  :root:not([data-theme])
+    .vd-modal:not(.vd-modal-glass)
+    .vd-modal-panel::after {
+    display: none;
+    opacity: 0;
+  }
+
+  :root:not([data-theme]) #docs-view .guide-link:hover,
+  :root:not([data-theme]) #docs-view .guide-link:focus-visible,
+  :root:not([data-theme]) #docs-view .guide-link-card:hover,
+  :root:not([data-theme]) #docs-view .guide-link-card:focus-visible {
+    border-color: rgb(var(--vd-color-primary-rgb) / 45%);
+    box-shadow: none;
+  }
+
+  :root:not([data-theme]) section.about-intro {
+    background: var(--vd-bg-primary);
+    background-image: none;
+  }
+
+  :root:not([data-theme])
+    section#home
+    .vd-card.vd-glass.vd-glass-floating:hover,
+  :root:not([data-theme])
+    section#home
+    .vd-card.vd-glass.vd-glass-floating:focus-within {
+    box-shadow: var(--vd-glass-float-shadow);
+  }
+}
+
+/* ── About page styles ──────────────────────────── */
+
+/* Top banners: About and Changelog (and docs-landing via .about-header) */
+.about-header,
+.changelog-header {
+  --vd-surface-intensity: 0.65;
+  --vd-surface-contrast: 0.3;
+  --vd-surface-base: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--vd-color-primary) 16%, var(--vd-bg-primary)) 0%,
+    color-mix(in srgb, var(--vd-color-info) 10%, var(--vd-bg-secondary)) 100%
+  );
+
+  margin-inline: var(--vd-container-padding, 0.8125rem);
+  padding: 144px 0 55px;
+  text-align: center;
+  border-radius: var(--vd-card-border-radius, var(--vd-radius-lg));
+  border: none;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 12% 14%,
+      rgb(255 255 255 / calc(0.18 * var(--vd-surface-intensity))),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 82% 78%,
+      rgb(0 0 0 / calc(0.34 * var(--vd-surface-contrast))),
+      transparent 44%
+    ),
+    repeating-radial-gradient(
+      circle at 18% 15%,
+      rgb(255 255 255 / calc(0.065 * var(--vd-surface-intensity))) 0 2px,
+      rgb(0 0 0 / calc(0.055 * var(--vd-surface-contrast))) 2px 5px
+    ),
+    var(--vd-surface-base);
+}
+
+[data-theme="dark"] .about-header,
+[data-theme="dark"] .changelog-header {
+  --vd-surface-intensity: 0.72;
+  --vd-surface-contrast: 0.9;
+  --vd-surface-base: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--vd-color-primary) 22%, var(--vd-bg-secondary)) 0%,
+    color-mix(in srgb, var(--vd-color-primary) 6%, var(--vd-bg-primary)) 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .about-header,
+  :root:not([data-theme]) .changelog-header {
+    --vd-surface-intensity: 0.72;
+    --vd-surface-contrast: 0.9;
+    --vd-surface-base: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--vd-color-primary) 22%, var(--vd-bg-secondary)) 0%,
+      color-mix(in srgb, var(--vd-color-primary) 6%, var(--vd-bg-primary)) 100%
+    );
+  }
+}
+
+.about-header h1,
+.changelog-header h1,
+.about-header h2,
+.changelog-header h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.about-section {
+  padding: 4rem 0;
+}
+
+.about-section + .about-section {
+  border-top: 1px solid var(--vd-border-color);
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-card.vd-card-interactive:hover {
+  transform: translateY(-5px);
+}
+
+.about-card .vd-card-body i {
+  transition: color 0.3s ease;
+}
+
+.about-card.vd-card-interactive:hover .vd-card-body i {
+  color: var(--vd-color-primary) !important;
+}
+
+/* Glow uses framework .vd-card-glow:hover from vanduo.min.css (do not reset here). */
+a:hover .vd-card-interactive.vd-card-glow {
+  box-shadow:
+    0 0 15px 0 var(--vd-card-glow-color),
+    var(--vd-shadow-xl);
+  border-color: var(--vd-card-glow-border-color);
+}
+
+/*
+         * Components and Guides already use cards heavily for demos, API notes,
+         * and cross-links, so the accent halo becomes visual noise quickly.
+         * Keep the surfaces and hover lift, but remove the extra glow layer.
+         */
+#docs-view[data-doc-tab="components"] .demo-card.vd-card-glow,
+#docs-view[data-doc-tab="guides"] .demo-card.vd-card-glow,
+#docs-view[data-doc-tab="components"] a.vd-card.vd-card-glow,
+#docs-view[data-doc-tab="guides"] a.vd-card.vd-card-glow,
+#docs-view[data-doc-tab="components"] a .vd-card.vd-card-glow,
+#docs-view[data-doc-tab="guides"] a .vd-card.vd-card-glow {
+  --vd-card-glow-color: transparent;
+  --vd-card-glow-border-color: var(--vd-card-border-color);
+}
+
+#docs-view[data-doc-tab="components"] .demo-card.vd-card-glow:hover,
+#docs-view[data-doc-tab="guides"] .demo-card.vd-card-glow:hover,
+#docs-view[data-doc-tab="components"] a.vd-card.vd-card-glow:hover,
+#docs-view[data-doc-tab="guides"] a.vd-card.vd-card-glow:hover,
+#docs-view[data-doc-tab="components"] a:hover .vd-card.vd-card-glow,
+#docs-view[data-doc-tab="guides"] a:hover .vd-card.vd-card-glow {
+  border-color: var(--vd-card-border-color);
+}
+
+/*
+         * Docs landing glass: keep backdrop blur / glass surface without the default
+         * white specular strip (::before uses --vd-glass-highlight-alpha).
+         */
+#docs-landing .about-card.vd-glass {
+  --vd-glass-highlight-alpha: 0;
+}
+
+#docs-landing .docs-landing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  padding: 3.5rem 0 0;
+}
+
+#docs-landing .docs-landing-meta-badge {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--vd-color-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--vd-color-primary) 10%,
+    transparent
+  );
+  border-color: color-mix(in srgb, var(--vd-color-primary) 30%, transparent);
+  text-decoration: none;
+}
+
+#docs-landing .docs-landing-meta-link {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+#docs-landing .docs-landing-meta-link:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--vd-color-primary) 18%,
+    transparent
+  );
+  border-color: color-mix(in srgb, var(--vd-color-primary) 50%, transparent);
+  transform: translateY(-1px);
+}
+
+#docs-landing .docs-landing-version {
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: var(--vd-text-muted);
+}
+
+#docs-landing .docs-landing-main {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+#docs-landing .docs-landing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--vd-grid-gutter, 1.25rem);
+  align-items: stretch;
+}
+
+#docs-landing .docs-landing-resources {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid
+    color-mix(in srgb, var(--vd-border-color) 70%, transparent);
+}
+
+#docs-landing .docs-landing-resources-title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--vd-text-primary);
+}
+
+#docs-landing .docs-landing-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--vd-grid-gutter, 1.25rem);
+  align-items: stretch;
+}
+
+#docs-landing .docs-landing-link {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+}
+
+#docs-landing .docs-landing-card {
+  min-height: 0;
+  height: 100%;
+  border-radius: var(--vd-card-border-radius, 0.75rem);
+  cursor: pointer;
+}
+
+#docs-landing .docs-landing-card-body {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+#docs-landing .docs-landing-card-icon {
+  flex-shrink: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-top: 0.1rem;
+}
+
+#docs-landing .docs-landing-card-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#docs-landing .docs-landing-card-copy h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--vd-color-primary);
+  text-wrap: balance;
+}
+
+#docs-landing .docs-landing-card-copy p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--vd-text-secondary);
+  text-wrap: pretty;
+}
+
+#docs-landing .docs-landing-card-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#docs-landing .docs-landing-card-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--vd-text-muted);
+}
+
+#docs-landing .docs-landing-card-highlights li i {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  color: var(--vd-text-secondary);
+}
+
+#docs-landing .docs-landing-card-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+#docs-landing .docs-landing-card-icons span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.35rem;
+  background: rgb(var(--vd-color-primary-rgb), 0.08);
+  color: var(--vd-text-secondary);
+  font-size: 0.85rem;
+}
+
+#docs-landing .docs-landing-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+#docs-landing .docs-landing-tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  line-height: 1.2;
+  color: var(--vd-text-muted);
+  border-color: rgb(var(--vd-color-primary-rgb), 0.18);
+  background: rgb(var(--vd-color-primary-rgb), 0.04);
+}
+
+#docs-landing .docs-landing-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+#docs-landing .docs-landing-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#docs-landing .docs-landing-card-meta i {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 991.98px) {
+  #docs-landing .docs-landing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #docs-landing .docs-landing-resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  #docs-landing .docs-landing-main {
+    padding-top: 4rem;
+  }
+
+  #docs-landing .docs-landing-grid,
+  #docs-landing .docs-landing-resources-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #docs-landing .docs-landing-link-components {
+    grid-column: auto;
+  }
+
+  #docs-landing .docs-landing-card-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem 1rem;
+  }
+
+  #docs-landing .docs-landing-card-icon {
+    font-size: 2rem;
+    margin-top: 0;
+  }
+
+  #docs-landing .docs-landing-card-copy {
+    align-items: center;
+  }
+
+  #docs-landing .docs-landing-card-highlights li {
+    justify-content: center;
+    text-align: center;
+  }
+
+  #docs-landing .docs-landing-card-tags,
+  #docs-landing .docs-landing-card-icons,
+  #docs-landing .docs-landing-card-meta {
+    justify-content: center;
+  }
+
+  /* Marketing pages: Home needs a wider mobile gutter than the
+     base vd-container-responsive 13px padding (matches About's ~1.5rem feel). */
+  #home .vd-container-responsive {
+    padding-inline: max(
+      var(--vd-space-fib-21, 1.3125rem),
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+  }
+}
+
+.about-card .vd-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+}
+
+.about-card .vd-card-body h3 {
+  color: var(--vd-color-primary);
+}
+
+.about-card .vd-card-body p {
+  margin: 0;
+  color: var(--vd-text-secondary);
+}
+
+.about-card.aspect-golden {
+  aspect-ratio: auto;
+  min-height: 280px;
+}
+
+.about-golden-stack {
+  display: grid;
+  gap: var(--vd-grid-gutter);
+  min-width: 0;
+}
+
+.about-card-align-end {
+  grid-column: 2;
+}
+
+@media (max-width: 767.98px) {
+  .about-card-align-end {
+    grid-column: auto;
+  }
+}
+
+.about-split {
+  display: grid;
+  gap: var(--vd-grid-gutter);
+  align-items: start;
+}
+
+.about-split > * {
+  min-width: 0;
+}
+
+.version-card {
+  margin-bottom: 2rem;
+  border: 1px solid var(--vd-border-color);
+  border-radius: var(--vd-card-border-radius);
+  overflow: hidden;
+}
+
+.version-header {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: linear-gradient(
+    135deg,
+    var(--vd-color-primary-alpha-10),
+    var(--vd-color-info-alpha-10)
+  );
+}
+
+.version-body {
+  padding: 1.5rem;
+}
+
+.change-category,
+.change-group {
+  margin-bottom: 1.25rem;
+}
+
+.change-category:last-child,
+.change-group:last-child {
+  margin-bottom: 0;
+}
+
+.change-category h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.change-group h5 {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vd-text-secondary);
+}
+
+.change-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.change-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--vd-border-color);
+}
+
+.change-item:first-child {
+  padding-top: 0.35rem;
+}
+
+.change-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.change-item i {
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+}
+
+.change-item strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.change-item p {
+  margin: 0;
+  color: var(--vd-text-secondary);
+  font-size: 0.9rem;
+}
+
+.version-initial {
+  background: linear-gradient(
+    135deg,
+    var(--vd-color-success-alpha-10),
+    var(--vd-color-primary-alpha-10)
+  );
+}
+
+[data-theme="dark"] .version-header,
+[data-theme="dark"] .version-initial {
+  background: var(--vd-bg-primary);
+  background-image: none;
+  border-bottom: 1px solid var(--vd-border-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .version-header,
+  :root:not([data-theme]) .version-initial {
+    background: var(--vd-bg-primary);
+    background-image: none;
+    border-bottom: 1px solid var(--vd-border-color);
+  }
+}
+
+/* ── View visibility ────────────────────────────── */
+#docs-view {
+  display: none;
+
+  --docs-view-stack-gap: 1.5rem;
+}
+
+#page-view {
+  display: none;
+}
+
+#docs-view.is-active {
+  display: block;
+}
+
+#page-view.is-active {
+  display: block;
+}
+
+/* Full-width docs container — remove max-width constraint */
+#docs-view .vd-container-responsive {
+  max-width: none;
+}
+
+#docs-view .vd-container-responsive > .vd-row {
+  padding-top: var(--docs-view-stack-gap);
+}
+
+@media (max-width: 991px) {
+  #docs-view {
+    --docs-view-stack-gap: 0.75rem;
+  }
+}
+
+#docs-view .doc-content {
+  overflow-anchor: auto;
+}
+
+#docs-view .doc-content > section:nth-of-type(n + 2) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+@media (max-width: 767.98px) {
+  .doc-water-toggle {
+    min-height: 2.3rem;
+    padding: 0.5rem 0.875rem;
+  }
+
+  .doc-water-label {
+    font-size: 0.76rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .doc-sidebar {
+    max-height: calc(
+      100vh - var(--docs-sidebar-tablet-max-offset) -
+        var(--docs-view-stack-gap, 0px)
+    );
+  }
+}
+
+@media (min-width: 992px) {
+  .doc-sidebar {
+    height: calc(
+      100vh - var(--docs-main-offset) - var(--docs-view-stack-gap, 0px)
+    );
+  }
+}
+
+.doc-scroll-loader-card {
+  position: fixed;
+  top: var(--docs-scroll-loader-top);
+  left: 50%;
+  width: min(40rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  z-index: 1200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.doc-scroll-loader-card.is-visible {
+  opacity: 1;
+}
+
+.vd-skeleton-card.vd-glass {
+  border-radius: var(--vd-card-border-radius);
+}
+
+@media (max-width: 767.98px) {
+  .doc-scroll-loader-card {
+    top: var(--docs-scroll-loader-top-sm);
+    width: calc(100vw - 1.5rem);
+  }
+}
+
+/* reduced-motion for morph is handled by framework morph.css */
+@media (prefers-reduced-motion: reduce) {
+  .doc-scroll-loader-card {
+    transition: none;
+  }
+}
+
+/* vd3 mark inside framework .vd-dynamic-loader (SPA + lazy-load placeholders) */
+@keyframes vd-dynamic-loader-logo-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  58% {
+    transform: rotate(318deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.vd-dynamic-loader-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vd-dynamic-loader-logo {
+  width: 3rem;
+  height: 3rem;
+  display: block;
+  flex-shrink: 0;
+  transform-origin: 50% 50%;
+  animation: vd-dynamic-loader-logo-spin 2.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-dynamic-loader-logo {
+    animation: none;
+  }
+}
+
+/* ── Global Search ──────────────────────────────── */
+
+/* Theme-reactive brand mark lobes & ring (drives VdSiteDock + Hero mark).
+   Cyan keeps the signature pearl-mint palette; every other primary follows --vd-brand-*. */
+:root,
+[data-primary],
+[data-theme],
+[data-palette] {
+  --vd3-mark-lobe-light: var(--vd-brand-lobe-light, #bbfff8);
+  --vd3-mark-lobe-mid: var(--vd-brand-lobe-mid, #56d4ca);
+  --vd3-mark-lobe-dark: var(--vd-brand-lobe-dark, #176e69);
+  --vd3-mark-ring: var(--vd-brand-ring, #8bcfcb);
+  --vd3-mark-stroke: var(--vd-brand-stroke, #e9fffc);
+}
+
+html[data-primary="cyan"] {
+  --vd3-mark-lobe-light: #bbfff8;
+  --vd3-mark-lobe-mid: #56d4ca;
+  --vd3-mark-lobe-dark: #176e69;
+  --vd3-mark-ring: #8bcfcb;
+  --vd3-mark-stroke: #e9fffc;
+}
+
+/* Signature cyan dock tint only. Other primaries keep the hue published by
+   .vd-dock-tint-*. Ink is monochrome: light uses the mark's dark lobe, dark
+   uses the pearl lockup (#e5e7eb, same as --docs-brand-cyan-text). */
+html[data-primary="cyan"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #56d4ca;
+}
+
+html[data-primary="black"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #171717;
+}
+
+html[data-theme="dark"][data-primary="black"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #e5e7eb;
+}
+
+/* Light glass composites to about #8f8f8f. #56d4ca sinks on it, so cyan uses
+   the light lobe. Ink's mid and light lobes (#525252, #e5e5e5) are under
+   4.5:1 on that plate; #171717 is the mark's dark lobe and clears AA.
+   Flat color — the idle fade would mix the ink back into the plate. */
+html[data-theme="light"][data-primary="cyan"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #bbfff8;
+}
+
+html[data-theme="light"][data-primary="black"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #171717;
+}
+
+html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
+  .vd-site-dock
+  :is(
+    .vd-dock-item,
+    .vd-dock-item:not(.is-active),
+    .vd-dock-actions button,
+    .vd-dock-actions .vd-theme-customizer-trigger
+  ) {
+  color: var(--vd-dock-tint);
+  opacity: 1;
+}
+
+html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
+  .vd-site-dock
+  .vd-dock-item
+  :is(.ph, .ph-fill, .vd-dock-label) {
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-primary="black"] .vd-site-dock.vd-site-dock {
+    --vd-dock-tint: #e5e7eb;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme])[data-primary="cyan"] .vd-site-dock.vd-site-dock {
+    --vd-dock-tint: #bbfff8;
+  }
+
+  :root:not([data-theme])[data-primary="black"] .vd-site-dock.vd-site-dock {
+    --vd-dock-tint: #171717;
+  }
+
+  :root:not([data-theme]):is([data-primary="black"], [data-primary="cyan"])
+    .vd-site-dock
+    :is(
+      .vd-dock-item,
+      .vd-dock-item:not(.is-active),
+      .vd-dock-actions button,
+      .vd-dock-actions .vd-theme-customizer-trigger
+    ) {
+    color: var(--vd-dock-tint);
+    opacity: 1;
+  }
+
+  :root:not([data-theme]):is([data-primary="black"], [data-primary="cyan"])
+    .vd-site-dock
+    .vd-dock-item
+    :is(.ph, .ph-fill, .vd-dock-label) {
+    opacity: 1;
+  }
+}
+
+/* Site dock action chrome (search + theme + customizer).
+   Consume --vd-dock-tint so dark-mode chrome matches light + brand/active. */
+.vd-site-dock .vd-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--vd-dock-tint, var(--vd-text-primary));
+}
+
+.vd-site-dock .vd-dock-links {
+  color: var(--vd-dock-tint, var(--vd-text-primary));
+}
+
+/* Vertical docks: swatches topmost on both edges (matches horizontal,
+   where the customizer is the outermost/rightmost action). */
+.vd-site-dock.is-vertical .vd-dock-actions {
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+/* Unify brand corners: horizontal always left, vertical always bottom
+   (package defaults mirror opposite edges via row-/column-reverse). */
+.vd-site-dock.vd-dock-edge-top:not(.is-square),
+.vd-site-dock.vd-dock-edge-top.is-horizontal {
+  flex-direction: row;
+}
+
+.vd-site-dock.vd-dock-edge-right:not(.is-square),
+.vd-site-dock.vd-dock-edge-right.is-vertical {
+  flex-direction: column-reverse;
+}
+
+/* MacOS-style site dock — base matches live mobile polish; desktop compacts below. */
+.vd-site-dock {
+  --vd-dock-height: 5.15rem;
+  --vd-dock-brand-size: 3.375rem;
+
+  /* Keep 90% of the previous full-span bar (cut 10%) on the long axis. */
+  --vd-site-dock-length-ratio: 0.9;
+
+  /* Mark anchors — viewBox is 922×1100 centred at y=450.
+     Static: centre the visible ink bounds (y 136.6…709.8 → 423.2): 26.8/1100.
+     Spin:   centre the rotation origin (361,361):                    89/1100.
+     % of the svg's own box, so it tracks the rendered size exactly. */
+  --vd-site-dock-mark-shift-static: 2.44%;
+  --vd-site-dock-mark-shift-spin: 8.09%;
+  --vd-site-dock-mark-nudge-x: 0px;
+}
+
+/* Docs-only site dock: fill alpha is half the previous 0.90 ink so the bar
+   is about twice as see-through. Tint, blur, and shadow stay. Site dock is
+   always vd-dock-dark, so this covers light and dark page themes. */
+.vd-site-dock.vd-dock-dark.vd-glass-34 {
+  --vd-glass-bg-opacity: 0.45;
+  --vd-glass-blur: 16px;
+  --vd-glass-saturate: 1.15;
+  --vd-glass-border-alpha: 0.1;
+  --vd-glass-highlight-alpha: 0;
+
+  background: color-mix(in srgb, #030303 45%, transparent);
+  background-image: none;
+  border-color: rgb(255 255 255 / 10%);
+  box-shadow:
+    0 10px 32px rgb(0 0 0 / 50%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+
+.vd-site-dock.vd-dock-dark.vd-dock-tint-accent[class*="vd-dock-tint-"] {
+  background: color-mix(in srgb, #030303 45%, transparent);
+  background-image: none;
+}
+
+.vd-site-dock.vd-dock-dark.vd-glass-34::before {
+  opacity: 0;
+}
+
+/* Central nav: ~34px glyphs (~28% under prior 3rem), no visible labels. */
+.vd-site-dock .vd-dock-links .vd-dock-item {
+  gap: 0;
+  padding: 0.3rem 0.45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    color 0.18s ease;
+}
+
+.vd-site-dock .vd-dock-links .vd-dock-item :is(.ph, .ph-fill) {
+  font-size: 2.15rem;
+}
+
+/* Idle: slightly dimmer + a touch smaller; active stays full. */
+.vd-site-dock .vd-dock-links .vd-dock-item:not(.is-active) {
+  opacity: 0.68;
+  transform: scale(0.92);
+  color: color-mix(
+    in srgb,
+    var(--vd-dock-tint, var(--vd-text-primary)) 88%,
+    transparent
+  );
+}
+
+.vd-site-dock .vd-dock-links .vd-dock-item:not(.is-active) .ph {
+  opacity: 0.9;
+}
+
+.vd-site-dock .vd-dock-links .vd-dock-item.is-active {
+  opacity: 1;
+  transform: scale(1);
+  color: var(--vd-dock-tint, var(--vd-text-primary));
+}
+
+.vd-site-dock .vd-dock-links .vd-dock-item.is-active :is(.ph, .ph-fill) {
+  opacity: 1;
+}
+
+.vd-site-dock .vd-dock-links .vd-dock-item:hover:not(.is-active),
+.vd-site-dock .vd-dock-links .vd-dock-item:focus-visible:not(.is-active) {
+  opacity: 1;
+  transform: scale(1);
+  color: var(--vd-dock-tint, var(--vd-text-primary));
+}
+
+.vd-site-dock .vd-dock-links .vd-dock-item:hover:not(.is-active) .ph,
+.vd-site-dock .vd-dock-links .vd-dock-item:focus-visible:not(.is-active) .ph {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .vd-site-dock .vd-dock-links .vd-dock-item {
+    transition: none;
+  }
+
+  :root:not([data-motion="full"])
+    .vd-site-dock
+    .vd-dock-links
+    .vd-dock-item:hover:not(.is-active),
+  :root:not([data-motion="full"])
+    .vd-site-dock
+    .vd-dock-links
+    .vd-dock-item:focus-visible:not(.is-active) {
+    transform: scale(0.92);
+  }
+}
+
+html[data-motion="reduce"] .vd-site-dock .vd-dock-links .vd-dock-item {
+  transition:
+    opacity var(--vd-duration-instant, 89ms) ease,
+    color var(--vd-duration-instant, 89ms) ease;
+}
+
+html[data-motion="off"] .vd-site-dock .vd-dock-links .vd-dock-item {
+  transition: none;
+}
+
+:is(html[data-motion="reduce"], html[data-motion="off"])
+  .vd-site-dock
+  .vd-dock-links
+  .vd-dock-item:hover:not(.is-active),
+:is(html[data-motion="reduce"], html[data-motion="off"])
+  .vd-site-dock
+  .vd-dock-links
+  .vd-dock-item:focus-visible:not(.is-active) {
+  transform: scale(0.92);
+}
+
+/* Vertical edges: icon-only nav (labels via tooltip). */
+.vd-site-dock.vd-dock-edge-left .vd-dock-links .vd-dock-label,
+.vd-site-dock.vd-dock-edge-right .vd-dock-links .vd-dock-label {
+  display: none;
+}
+
+.vd-site-dock.is-vertical .vd-dock-links .vd-dock-item {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Horizontal edges (desktop): oola inline icon + label, no tooltips. */
+@media (min-width: 768px) {
+  .vd-site-dock {
+    --vd-dock-height: var(--vd-site-dock-height);
+    --vd-dock-inset: var(--vd-site-dock-inset);
+    --vd-dock-brand-size: 3.0375rem;
+
+    gap: 0.5rem;
+  }
+
+  .vd-site-dock.vd-dock.is-horizontal {
+    padding: 0.45rem 0.875rem;
+  }
+
+  .vd-site-dock.vd-dock.is-vertical {
+    padding: 0.5rem 0.4rem;
+    gap: 0.45rem;
+  }
+
+  .vd-site-dock .vd-dock-links .vd-dock-item {
+    padding: 0.2rem 0.35rem;
+    min-width: 2.35rem;
+    min-height: 2.35rem;
+  }
+
+  .vd-site-dock .vd-dock-links .vd-dock-item :is(.ph, .ph-fill) {
+    font-size: 2.0425rem;
+  }
+
+  .vd-site-dock .vd-dock-actions button {
+    width: 1.9rem;
+    height: 1.9rem;
+    min-width: 1.9rem;
+    min-height: 1.9rem;
+    border-radius: 0.65rem;
+    font-size: 1rem;
+  }
+
+  .vd-site-dock .vd-dock-actions button i {
+    font-size: 1.05rem;
+  }
+
+  .vd-site-dock.vd-dock-edge-top .vd-dock-links .vd-dock-label,
+  .vd-site-dock.vd-dock-edge-bottom .vd-dock-links .vd-dock-label {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0.92;
+  }
+
+  .vd-site-dock.vd-dock-edge-top
+    .vd-dock-links
+    .vd-dock-item
+    :is(.ph, .ph-fill),
+  .vd-site-dock.vd-dock-edge-bottom
+    .vd-dock-links
+    .vd-dock-item
+    :is(.ph, .ph-fill) {
+    font-size: 1.7813rem;
+  }
+
+  .vd-site-dock.vd-dock-edge-top
+    .vd-dock-links
+    .vd-dock-item.is-active
+    .vd-dock-label,
+  .vd-site-dock.vd-dock-edge-bottom
+    .vd-dock-links
+    .vd-dock-item.is-active
+    .vd-dock-label {
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  .vd-site-dock.vd-dock-edge-top.vd-dock-items-inline
+    .vd-dock-links
+    .vd-dock-item,
+  .vd-site-dock.vd-dock-edge-bottom.vd-dock-items-inline
+    .vd-dock-links
+    .vd-dock-item {
+    flex-direction: row;
+    flex-shrink: 0;
+    gap: 0.35rem;
+    min-width: 0;
+    min-height: auto;
+    padding: 0.2rem 0.45rem;
+  }
+}
+
+/* Avoid animating horizontal width when not morphing — scrollbar / layout
+   viewport changes would otherwise jiggle the bottom/top pill across routes. */
+.vd-site-dock.vd-dock-edge-bottom:not(.is-square, .is-morphing),
+.vd-site-dock.vd-dock-edge-top:not(.is-square, .is-morphing) {
+  transition-property:
+    height, min-height, left, right, top, bottom, transform, padding, gap,
+    flex-direction;
+}
+
+/* Mobile / narrow: keep the full-span strip. Use 100vw (not left+right+
+   width:auto): html { scrollbar-gutter: stable } shrinks the layout CB
+   (~11px), which made rightGap look like inset+gutter. */
+.vd-site-dock.vd-dock.vd-dock-edge-bottom:not(.is-square),
+.vd-site-dock.vd-dock.vd-dock-edge-top:not(.is-square) {
+  left: var(--vd-dock-inset);
+  right: auto;
+  width: calc(100vw - 2 * var(--vd-dock-inset));
+  max-width: none;
+  transform: none;
+}
+
+/* Desktop: cut 10% of the previous full-span length (keep 90%). Horizontal
+   width and vertical height share --vd-site-dock-length-ratio. Center so
+   the leftover is even; keep --vd-dock-inset on the long screen edge.
+   Playground docks are untouched. Brand mark size is unchanged. */
+@media (min-width: 768px) {
+  .vd-site-dock.vd-dock.vd-dock-edge-bottom:not(.is-square),
+  .vd-site-dock.vd-dock.vd-dock-edge-top:not(.is-square) {
+    left: 50%;
+    right: auto;
+    width: calc(
+      var(--vd-site-dock-length-ratio) * (100vw - 2 * var(--vd-dock-inset))
+    );
+    max-width: none;
+    transform: translateX(-50%);
+  }
+
+  .vd-site-dock.vd-dock.vd-dock-edge-left:not(.is-square),
+  .vd-site-dock.vd-dock.vd-dock-edge-right:not(.is-square) {
+    top: 50%;
+    bottom: auto;
+    height: calc(
+      var(--vd-site-dock-length-ratio) * (100vh - 2 * var(--vd-dock-inset))
+    );
+    min-height: 0;
+    max-height: none;
+    transform: translateY(-50%);
+  }
+
+  .vd-site-dock.vd-dock-edge-left:not(.is-square, .is-morphing),
+  .vd-site-dock.vd-dock-edge-right:not(.is-square, .is-morphing) {
+    transition-property:
+      width, max-width, left, right, top, bottom, transform, padding, gap,
+      flex-direction;
+  }
+}
+
+.vd-site-dock .vd-site-dock-brand-mark,
+.vd-site-dock .vd-site-dock-brand-mark svg {
+  width: var(--vd-dock-brand-size);
+  height: var(--vd-dock-brand-size);
+  display: block;
+}
+
+/* Brand slot: flush padding + optical center (viewBox ink sits high). */
+.vd-site-dock .vd-dock-brand {
+  padding: 0;
+  align-self: center;
+  gap: 0.3rem;
+}
+
+/* Desktop horizontal: Audiowide wordmark beside the mark. */
+@media (min-width: 768px) {
+  .vd-site-dock.vd-dock.is-horizontal .vd-site-dock-brand-title {
+    font-family: Audiowide, sans-serif;
+    font-weight: 400;
+    font-size: 1.15rem;
+    line-height: 1;
+
+    /* Follows the active primary, matching the brand mark beside it. */
+    color: var(--vd3-mark-lobe-mid, #56d4ca);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+    translate: 0 0.05rem;
+  }
+}
+
+.vd-site-dock .vd-site-dock-brand-title .brand-ui {
+  color: var(--vd3-mark-lobe-light, #d5fff8);
+}
+
+.vd-site-dock:is(.is-morphing, .is-square) .vd-site-dock-brand-title {
+  display: none;
+}
+
+.vd-site-dock.is-vertical .vd-dock-brand {
+  padding: 0;
+  width: 100%;
+}
+
+.vd-site-dock .vd-site-dock-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.vd-site-dock .vd-site-dock-brand-mark .vd3-mark {
+  transform: translateX(var(--vd-site-dock-mark-nudge-x))
+    translateY(var(--vd-site-dock-mark-shift-static));
+  transition: transform 0.24s ease;
+}
+
+/* Brand mark: WAAPI drives --vd-site-dock-brand-angle (spin + settle). */
+@property --vd-site-dock-brand-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.vd-site-dock .vd-dock-brand .vd3-mark-spin {
+  transform: rotate(var(--vd-site-dock-brand-angle));
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-site-dock .vd-dock-brand .vd3-mark-spin {
+    --vd-site-dock-brand-angle: 0deg !important;
+  }
+
+  .vd-site-dock .vd-site-dock-brand-mark .vd3-mark {
+    transition: none;
+  }
+}
+
+.vd-site-dock .vd-dock-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: color-mix(
+    in srgb,
+    var(--vd-dock-tint, var(--vd-text-primary)) 88%,
+    transparent
+  );
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 0;
+  padding: 0;
+  opacity: 0.92;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+.vd-site-dock .vd-dock-actions button:hover,
+.vd-site-dock .vd-dock-actions button:focus-visible,
+.vd-site-dock .vd-dock-actions button[aria-expanded="true"] {
+  opacity: 1;
+  color: var(--vd-dock-tint, var(--vd-text-primary));
+  background: transparent;
+  border-color: transparent;
+}
+
+.vd-site-dock .vd-dock-actions button i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Desktop-only: modest (~20%) bump to search / theme / customizer icons.
+   Isolated so it can merge with dock-length work; does not touch inset or
+   dock width. Compact sizes stay in the max-width: 767px block below. */
+@media (min-width: 768px) {
+  .vd-site-dock .vd-dock-actions button {
+    width: 2.7rem;
+    height: 2.7rem;
+    min-width: 2.7rem;
+    min-height: 2.7rem;
+    font-size: 1.32rem;
+  }
+
+  .vd-site-dock .vd-dock-actions button i {
+    font-size: 1.38rem;
+  }
+}
+
+.vd-site-dock .vd-theme-switcher,
+.vd-site-dock .vd-theme-customizer {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Compact site dock through tablet portrait — keep in sync with
+   DOCS_DOCK_NARROW_QUERY (767px). */
+@media (max-width: 767px) {
+  :root {
+    /* Compact icon + label stack + tighter inset (~0.5rem). */
+    --docs-dock-clearance: 5.5rem;
+  }
+
+  .vd-site-dock {
+    --vd-dock-inset: 0.5rem; /* 8px — closer to viewport edges */
+    --vd-dock-height: 4.65rem;
+    --vd-dock-brand-size: 2.6rem;
+
+    /* Shared compact glyph sizes — nav ≈ logo ink (~22.8px), actions a hair less
+       (bold/outlined glyphs read heavier). */
+    --vd-site-dock-nav-glyph: 1.5rem;
+    --vd-site-dock-action-glyph: 1.4rem;
+    --vd-site-dock-action-btn: 2rem;
+    --vd-site-dock-mark-nudge-x: -0.2rem; /* existing left nudge, now a token */
+
+    padding-inline: 0.5rem;
+  }
+
+  /* Thin block inset — fat padding + a short overflow-hidden nav was
+     clipping the downward-translated icon+label stacks. */
+  .vd-site-dock.vd-dock.is-horizontal {
+    padding-block: 0.1rem;
+    padding-inline: 1.25rem;
+  }
+
+  .vd-site-dock.vd-dock-edge-bottom:not(.is-square) {
+    bottom: max(var(--vd-dock-inset), env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-docs-dock="top"] .vd-site-dock.vd-dock-edge-top:not(.is-square) {
+    top: max(var(--vd-dock-inset), env(safe-area-inset-top, 0px));
+  }
+
+  /* Shrink, slide, grow. Beat .vd-dock.is-square / .is-horizontal, which
+     reset --vd-dock-morph to the package shrink/grow pair. */
+  .vd-site-dock.vd-dock.is-morphing {
+    --vd-dock-morph: var(--vd-duration-slower, 0.61s);
+    --vd-dock-morph-ease: var(
+      --vd-ease-in-out,
+      cubic-bezier(0.618, 0, 0.382, 1)
+    );
+  }
+
+  /* Package square sets max-width to the dock height. `none` cannot
+     interpolate to a length, so the used width would snap shut. */
+  .vd-site-dock.vd-dock.is-morphing.is-square {
+    max-width: none;
+  }
+
+  /* Both corners use `top` so the square can slide. Package corners switch
+     top/bottom through `auto`, which does not interpolate. */
+  .vd-site-dock.vd-dock.is-morphing.vd-dock-corner-top-left,
+  .vd-site-dock.vd-dock.is-morphing.vd-dock-corner-bottom-left {
+    left: var(--vd-dock-inset);
+    right: auto;
+    bottom: auto;
+    transform: none;
+  }
+
+  .vd-site-dock.vd-dock.is-morphing.vd-dock-corner-top-left {
+    top: max(var(--vd-dock-inset), env(safe-area-inset-top, 0px));
+  }
+
+  .vd-site-dock.vd-dock.is-morphing.vd-dock-corner-bottom-left {
+    top: calc(
+      100dvh - var(--vd-dock-height) -
+        max(var(--vd-dock-inset), env(safe-area-inset-bottom, 0px))
+    );
+  }
+
+  .vd-site-dock .vd-dock-brand,
+  .vd-site-dock .vd-dock-actions {
+    flex-shrink: 0;
+  }
+
+  /* Trailing cluster: divider + theme + search (tight group, dock gap). */
+  .vd-site-dock.vd-dock.is-horizontal .vd-dock-actions {
+    margin-inline: 0;
+    gap: 0.35rem;
+  }
+
+  /* Mirror the logo's leading gap on the trailing edge:
+     logo  = padding + svg side whitespace (0.2132 × size) + nudge-x
+     search = padding + (button − glyph) / 2 + margin  → solve for margin. */
+  .vd-site-dock.vd-dock.is-horizontal .vd-site-dock-search {
+    margin-inline-end: calc(
+      var(--vd-dock-brand-size) * 0.2132 + var(--vd-site-dock-mark-nudge-x) -
+        (var(--vd-site-dock-action-btn) - var(--vd-site-dock-action-glyph)) / 2
+    );
+  }
+
+  .vd-site-dock .vd-dock-brand {
+    margin-inline-end: -0.1rem;
+  }
+
+  /* Center Home / Docs / Canvas as one cluster between brand and actions. */
+  .vd-site-dock.vd-dock.is-horizontal .vd-dock-nav {
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vd-site-dock .vd-dock-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vd-site-dock.vd-dock.is-horizontal .vd-dock-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .vd-site-dock-nav-primary {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  /* Primary nav cluster: icon above label (compact strip only). */
+  .vd-site-dock.vd-dock-items-inline .vd-site-dock-nav-primary .vd-dock-item,
+  .vd-site-dock.vd-dock-items-stack .vd-site-dock-nav-primary .vd-dock-item {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    height: auto;
+  }
+
+  .vd-site-dock .vd-site-dock-nav-primary .vd-dock-item {
+    gap: 0.1rem;
+    min-width: 3.15rem;
+    min-height: 3.3rem;
+    padding: 0.08rem 0.3rem;
+    flex-shrink: 0;
+
+    /* Light nudge only — previous 0.4rem left too much headroom above. */
+    translate: 0 0.1rem;
+  }
+
+  .vd-site-dock .vd-site-dock-nav-primary .vd-dock-item :is(.ph, .ph-fill) {
+    font-size: var(--vd-site-dock-nav-glyph);
+  }
+
+  .vd-site-dock-nav-primary .vd-dock-item .vd-dock-label {
+    position: static;
+    display: block;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    opacity: 0.88;
+  }
+
+  .vd-site-dock-nav-primary .vd-dock-item.is-active .vd-dock-label {
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  .vd-site-dock-strip-divider {
+    flex-shrink: 0;
+    align-self: center;
+    width: 1px;
+    height: 1.45rem;
+    margin-inline: 0.15rem;
+    background: color-mix(in srgb, var(--vd-text-primary) 14%, transparent);
+  }
+
+  .vd-site-dock .vd-dock-actions button {
+    width: var(--vd-site-dock-action-btn);
+    height: var(--vd-site-dock-action-btn);
+    min-width: var(--vd-site-dock-action-btn);
+    min-height: var(--vd-site-dock-action-btn);
+    font-size: 1rem;
+  }
+
+  .vd-site-dock .vd-dock-actions button i {
+    font-size: var(--vd-site-dock-action-glyph);
+  }
+
+  .vd-site-dock .vd-dock-actions .vd-theme-switcher,
+  .vd-site-dock .vd-dock-actions .vd-theme-customizer {
+    flex-shrink: 0;
+  }
+
+  .vd-site-dock .vd-dock-actions .vd-theme-switcher button,
+  .vd-site-dock .vd-dock-actions .vd-theme-customizer-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--vd-site-dock-action-btn);
+    height: var(--vd-site-dock-action-btn);
+    min-width: var(--vd-site-dock-action-btn);
+    min-height: var(--vd-site-dock-action-btn);
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: color-mix(
+      in srgb,
+      var(--vd-dock-tint, var(--vd-text-primary)) 88%,
+      transparent
+    );
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 0;
+    padding: 0;
+    opacity: 0.92;
+    transition:
+      opacity 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .vd-site-dock .vd-dock-actions .vd-theme-switcher button:hover,
+  .vd-site-dock .vd-dock-actions .vd-theme-switcher button:focus-visible,
+  .vd-site-dock .vd-dock-actions .vd-theme-customizer-trigger:hover,
+  .vd-site-dock .vd-dock-actions .vd-theme-customizer-trigger:focus-visible,
+  .vd-site-dock
+    .vd-dock-actions
+    .vd-theme-customizer-trigger[aria-expanded="true"] {
+    opacity: 1;
+    color: var(--vd-dock-tint, var(--vd-text-primary));
+  }
+
+  .vd-site-dock .vd-dock-actions .vd-theme-switcher button i,
+  .vd-site-dock .vd-dock-actions .vd-theme-customizer-trigger i {
+    font-size: var(--vd-site-dock-action-glyph);
+    line-height: 1;
+  }
+}
+
+@media (max-width: 374px) {
+  .vd-site-dock.vd-dock.is-horizontal {
+    padding-inline: 0.375rem;
+    gap: 0.2rem;
+  }
+
+  .vd-site-dock-nav-primary {
+    gap: 0.1rem;
+  }
+
+  .vd-site-dock .vd-site-dock-nav-primary .vd-dock-item {
+    min-width: 3rem;
+  }
+}
+
+/* Square morph waypoint: package centers .vd-dock-brand with inset 0.
+   The mark spins here, so anchor the rotation origin (361,361) — not the
+   viewBox centre — on the square's centre. No x-nudge in the square. */
+.vd-site-dock:is(.is-morphing, .is-square) .vd-site-dock-brand-mark .vd3-mark {
+  transform: translateY(var(--vd-site-dock-mark-shift-spin));
+}
+
+/* Navbar trigger button — chess-like borderless chrome (legacy demos) */
+.global-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--vd-card-border-radius);
+  background: transparent;
+  color: var(--vd-text-primary);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 0;
+  padding: 0;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.global-search-trigger:hover {
+  color: var(--vd-color-primary);
+  border-color: transparent;
+  background: var(--vd-bg-secondary);
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle,
+.vd-theme-switcher-toggle.dark-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--vd-card-border-radius);
+  background: transparent;
+  color: var(--vd-text-primary);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 0;
+  padding: 0;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.dark-mode-toggle:hover,
+.vd-theme-switcher-toggle.dark-mode-toggle:hover {
+  color: var(--vd-color-primary);
+  border-color: transparent;
+  background: var(--vd-bg-secondary);
+}
+
+/* Theme customizer trigger — match search / theme toggle in navbar */
+.navbar-actions-always .vd-theme-customizer-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--vd-card-border-radius);
+  background: transparent;
+  color: var(--vd-text-primary);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 0;
+  padding: 0;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.navbar-actions-always .vd-theme-customizer-trigger:hover,
+.navbar-actions-always .vd-theme-customizer-trigger[aria-expanded="true"] {
+  color: var(--vd-color-primary);
+  border-color: transparent;
+  background: var(--vd-bg-secondary);
+}
+
+.navbar-actions-always .vd-theme-switcher,
+.navbar-actions-always .vd-theme-customizer {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.navbar-actions-always .global-search-trigger i,
+.navbar-actions-always .vd-theme-switcher-toggle .ph,
+.navbar-actions-always .vd-theme-customizer-trigger i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  font-size: 1.2rem;
+}
+
+/* Match vd3 theme switcher hit target to borderless chrome buttons */
+.navbar-actions-always .vd-theme-switcher-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--vd-card-border-radius);
+  background: transparent;
+  color: var(--vd-text-primary);
+  font-size: 1.2rem;
+  line-height: 0;
+  padding: 0;
+}
+
+.navbar-actions-always .vd-theme-switcher-toggle:hover {
+  background: var(--vd-bg-secondary);
+  color: var(--vd-color-primary);
+  border-color: transparent;
+}
+
+/* Remap vd3 theme-switcher glyphs to Phosphor Bold (chrome weight).
+   Codepoints mirror Spindrift Chess and must be re-checked when bumping
+   Phosphor or when VdThemeSwitcher changes its .ph-* class names. */
+.navbar-actions-always .vd-theme-switcher-toggle .ph {
+  font-family: Phosphor-Bold, sans-serif !important;
+}
+
+.navbar-actions-always .vd-theme-switcher-toggle .ph-desktop::before {
+  content: "\e560";
+}
+
+.navbar-actions-always .vd-theme-switcher-toggle .ph-sun::before {
+  content: "\e472";
+}
+
+.navbar-actions-always .vd-theme-switcher-toggle .ph-moon::before {
+  content: "\e330";
+}
+
+/* Hero search wrapper — matches .hero-content width (same as CTA button row) */
+.hero-search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: -2rem auto 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  box-sizing: border-box;
+  z-index: 50;
+}
+
+/* Hero search bar */
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid var(--vd-border-color);
+  border-radius: var(--vd-card-border-radius);
+  background: var(--vd-bg-secondary);
+  color: var(--vd-text-secondary);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.hero-search.vd-glass {
+  background: var(--vd-glass-bg-light);
+  border-color: var(--vd-glass-border-light);
+  box-shadow: var(--vd-glass-shadow);
+  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+    saturate(var(--vd-glass-saturate));
+}
+
+.hero-search:hover,
+.hero-search:focus-within {
+  border-color: var(--vd-color-primary);
+  box-shadow: 0 0 0 3px var(--vd-color-primary-alpha-10);
+}
+
+.hero-search.vd-glass:hover,
+.hero-search.vd-glass:focus-within {
+  border-color: var(--vd-color-primary);
+  box-shadow:
+    0 0 0 3px var(--vd-color-primary-alpha-10),
+    var(--vd-glass-shadow);
+}
+
+.hero-search i {
+  font-size: 1.15rem;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.hero-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--vd-text-primary);
+  font-family: inherit;
+  min-width: 0;
+}
+
+.hero-search-input::placeholder {
+  color: var(--vd-text-secondary);
+  opacity: 0.6;
+}
+
+.hero-search kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.8rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-family: inherit;
+  background: var(--vd-bg-primary);
+  border: 1px solid var(--vd-border-color);
+  border-radius: 4px;
+  color: var(--vd-text-secondary);
+  flex-shrink: 0;
+}
+
+/* Hero inline dropdown */
+.hero-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--vd-bg-primary);
+  border: 1px solid var(--vd-border-color);
+  border-radius: var(--vd-card-border-radius);
+  box-shadow:
+    0 12px 40px rgb(0 0 0 / 35%),
+    0 0 0 1px rgb(255 255 255 / 4%) inset;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hero-search-dropdown.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Dropdown scrollbar */
+.hero-search-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hero-search-dropdown::-webkit-scrollbar-track {
+  background: var(--docs-scrollbar-track, transparent);
+}
+
+.hero-search-dropdown::-webkit-scrollbar-thumb {
+  background: var(--docs-scrollbar-thumb, var(--vd-border-color));
+  border-radius: 3px;
+}
+
+.hero-search-dropdown::-webkit-scrollbar-thumb:hover {
+  background: color-mix(
+    in srgb,
+    var(--docs-scrollbar-thumb, var(--vd-border-color)) 82%,
+    var(--vd-text-primary)
+  );
+}
+
+/* Reuse vd3 global search result styles in hero dropdown */
+.hero-search-dropdown .vd-global-search-results-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-search-dropdown .vd-global-search-category-label {
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vd-text-secondary);
+  opacity: 0.7;
+}
+
+.hero-search-dropdown .vd-global-search-result {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--vd-card-border-radius);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.hero-search-dropdown .vd-global-search-result:hover,
+.hero-search-dropdown .vd-global-search-result.is-active {
+  background: var(--vd-bg-secondary);
+}
+
+.hero-search-dropdown .vd-global-search-result.is-active {
+  outline: 2px solid var(--vd-color-primary);
+  outline-offset: -2px;
+}
+
+/* Dropdown hint / empty states */
+.hero-search-dropdown .hero-dropdown-hint {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--vd-text-secondary);
+}
+
+.hero-search-dropdown .hero-dropdown-hint-icon {
+  font-size: 1.5rem;
+  color: var(--vd-color-primary);
+  margin-bottom: 0.35rem;
+}
+
+.hero-search-dropdown .hero-dropdown-hint-text {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Dropdown footer with keyboard hints */
+.hero-search-dropdown-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.25rem;
+  border-top: 1px solid var(--vd-border-color);
+  margin-top: 0.25rem;
+  font-size: 0.65rem;
+  color: var(--vd-text-secondary);
+  opacity: 0.6;
+}
+
+.hero-search-dropdown-footer kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.25rem;
+  font-size: 0.6rem;
+  font-family: inherit;
+  background: var(--vd-bg-secondary);
+  border: 1px solid var(--vd-border-color);
+  border-radius: 3px;
+  margin: 0 0.1rem;
+}
+
+/* Modal/input primary outlines live in @vanduo-oss/vd3 global-search.css
+   (--vd-global-search-modal-border / --vd-global-search-input-border):
+   light keeps the stronger 2px ring; dark drops the outer modal border and
+   keeps a thin 1px input border. */
+
+/* Theme fan flaps: 1px ink outline on light only (thinner than changelog/search). */
+html[data-theme="light"] .tc-fan-item {
+  border: 1px solid var(--vd-color-primary);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .tc-fan-item {
+    border: 1px solid var(--vd-color-primary);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .vd-global-search-modal {
+    --docs-search-modal-top: max(0.75rem, env(safe-area-inset-top, 0px));
+
+    top: var(--docs-search-modal-top);
+    width: calc(100% - 2 * var(--vd-container-padding, 1rem));
+    max-width: calc(100% - 2 * var(--vd-container-padding, 1rem));
+    max-height: calc(
+      100vh - var(--docs-search-modal-top) - env(safe-area-inset-bottom, 0px)
+    );
+    border-radius: calc(var(--vd-card-border-radius) * 1.5);
+    box-shadow:
+      var(--vd-glass-float-shadow, var(--vd-glass-shadow)),
+      0 24px 64px color-mix(in srgb, #000 45%, transparent);
+    transform: translateX(-50%) translateY(-8px) scale(0.98);
+  }
+
+  .vd-global-search-modal.is-open {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  /* Top Oola dock: keep the palette under the pill, not over it. */
+  html[data-docs-dock="top"] .vd-global-search-overlay {
+    top: var(--docs-dock-edge-pad-top);
+  }
+
+  html[data-docs-dock="top"] .vd-global-search-modal {
+    --docs-search-modal-top: calc(var(--docs-dock-edge-pad-top) + 0.5rem);
+  }
+
+  /* Hide keyboard hints on touch; keep AI toggle + disclaimer visible. */
+  .vd-global-search-footer-hints,
+  .vd-global-search-kbd {
+    display: none;
+  }
+
+  .vd-global-search-footer {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-search kbd {
+    display: none;
+  }
+
+  .hero-search-dropdown {
+    max-height: 300px;
+  }
+
+  .hero-search-dropdown-footer {
+    display: none;
+  }
+}
+
+/* ── Mobile navbar alignment ───────────────── */
+@media (max-width: 991.98px) {
+  .vd-navbar {
+    padding-left: max(
+      var(--vd-container-padding, 1rem),
+      env(safe-area-inset-left, 0px)
+    );
+    padding-right: max(
+      var(--vd-container-padding, 1rem),
+      env(safe-area-inset-right, 0px)
+    );
+  }
+
+  .hero-cta-buttons {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .hero-cta-buttons .vd-btn {
+    width: 100%;
+  }
+
+  .hero-cta-buttons .vd-btn + .vd-btn {
+    margin-left: 0;
+  }
+
+  .hero-cta-buttons .vd-btn-ring,
+  .hero-cta-buttons .vd-btn + .vd-btn-ring {
+    margin: 0;
+    width: 100%;
+  }
+
+  .vd-navbar-container {
+    flex-wrap: nowrap;
+    padding-left: 0;
+    padding-right: 0;
+    min-width: 0;
+  }
+
+  .vd-navbar-brand {
+    margin-bottom: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .vd-navbar-brand-wrap {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navbar-actions-always {
+    margin-left: auto;
+    margin-right: 0.75rem;
+    gap: 0.75rem;
+    order: 98;
+    flex-shrink: 0;
+  }
+
+  /* Keep the 2rem (~34px) tap target; shrink/center the bars so they
+     match search / theme / device icons. Docs-only — not a vd3 token. */
+  .vd-navbar-toggle {
+    --docs-navbar-toggle-bar-width: 1.5rem;
+    --docs-navbar-toggle-bar-height: 0.094rem;
+    --docs-navbar-toggle-bar-gap: 0.375rem;
+
+    order: 99;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    gap: var(--docs-navbar-toggle-bar-gap);
+  }
+
+  .vd-navbar-toggle span {
+    width: var(--docs-navbar-toggle-bar-width);
+    height: var(--docs-navbar-toggle-bar-height);
+  }
+
+  .vd-navbar-toggle.is-active span:nth-child(1) {
+    transform: translateY(
+        calc(
+          var(--docs-navbar-toggle-bar-gap) +
+            var(--docs-navbar-toggle-bar-height)
+        )
+      )
+      rotate(45deg);
+  }
+
+  .vd-navbar-toggle.is-active span:nth-child(3) {
+    transform: translateY(
+        calc(
+          -1 *
+            (
+              var(--docs-navbar-toggle-bar-gap) +
+                var(--docs-navbar-toggle-bar-height)
+            )
+        )
+      )
+      rotate(-45deg);
+  }
+
+  .navbar-actions-always .global-search-trigger,
+  .navbar-actions-always .dark-mode-toggle,
+  .navbar-actions-always .vd-theme-switcher-toggle,
+  .navbar-actions-always .vd-theme-customizer-trigger {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+/* --- Copy Class Name Micro-interaction --- */
+.vd-table code,
+.vd-code-snippet .code-selector {
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.vd-table code:hover,
+.vd-code-snippet .code-selector:hover {
+  background-color: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+  border-radius: var(--vd-radius-fib-3, 4px);
+}
+
+/* Tooltip for copy action */
+.vd-table code::after,
+.vd-code-snippet .code-selector::after {
+  content: "Copy";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background-color: var(--vd-text-primary);
+  color: var(--vd-bg-primary);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--vd-radius-fib-3, 4px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.vd-table code:hover::after,
+.vd-code-snippet .code-selector:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.vd-table code.copied-inline::after,
+.vd-code-snippet .code-selector.copied-inline::after {
+  content: "Copied!";
+  background-color: var(--vd-color-success);
+  color: var(--vd-color-white);
+}
+
+[data-theme="light"] #docs-view .vd-code-snippet {
+  --vd-code-bg: var(--vd-stone-0);
+  --vd-code-header-bg: var(--vd-stone-2);
+  --vd-code-border: var(--vd-stone-3);
+  --vd-code-tab-hover-bg: var(--vd-stone-2);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) #docs-view .vd-code-snippet {
+    --vd-code-bg: var(--vd-stone-0);
+    --vd-code-header-bg: var(--vd-stone-2);
+    --vd-code-border: var(--vd-stone-3);
+    --vd-code-tab-hover-bg: var(--vd-stone-2);
+  }
+}
+
+/* Dark mode: outline-only surfaces (charcoal bg flush with the page, visible borders) */
+[data-theme="dark"] #docs-view .demo-card {
+  --vd-card-bg: var(--vd-charcoal-9);
+  --vd-card-bg-filled: var(--vd-charcoal-9);
+
+  box-shadow: none;
+}
+
+[data-theme="dark"] #docs-view .vd-code-snippet {
+  --vd-code-bg: var(--vd-charcoal-9);
+  --vd-code-header-bg: var(--vd-charcoal-9);
+  --vd-code-tab-hover-bg: var(--vd-charcoal-9);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #docs-view .demo-card {
+    --vd-card-bg: var(--vd-charcoal-9);
+    --vd-card-bg-filled: var(--vd-charcoal-9);
+
+    box-shadow: none;
+  }
+
+  :root:not([data-theme]) #docs-view .vd-code-snippet {
+    --vd-code-bg: var(--vd-charcoal-9);
+    --vd-code-header-bg: var(--vd-charcoal-9);
+    --vd-code-tab-hover-bg: var(--vd-charcoal-9);
+  }
+}
+
+/* Token color for snippets comes from vd3 `.vd-tk-*` → `--vd-code-*`
+   (code-snippet.css). No docs-owned highlight.js theme. */
+
+/* Underline prose links without overriding navigation or component styling. */
+:where(#main-content p, #main-content li:not([class*="vd-"]))
+  a:where(:not([class*="vd-"])) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Demo cards must sit above a Navbar's teleported mobile backdrop. */
+#navbar .demo-card:has(.vd-navbar-menu.is-open) {
+  z-index: 1100;
+  transform: none;
+  overflow: visible;
+}
+
+#navbar .demo-card:has(.vd-navbar-menu.is-open) .vd-card-body {
+  overflow: visible;
+}
+
+/* System-font previews remove data-font; leave the uninitialized brand default intact. */
+html[data-palette]:not([data-font]) {
+  --vd-font-family-sans:
+    -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+}
