@@ -15,9 +15,10 @@
       "tabTitle": "Overview",
       "headings": [
         "Changelog",
+        "v1.1.0",
         "v1.0.0"
       ],
-      "bodyText": "Changelog Release history for this documentation site. v1.0.02026-12-03Initial standalone documentation template release.Isolated src/shell/ and scripts/shell/ boundary driven by src/docs.config.ts.Prerendered vite-ssg routes with canonical Fuse.js search index and sitemap.xml.Oola Studio Theme Customizer, split light/dark primaries, and bundled WOFF2 fonts."
+      "bodyText": "Changelog Release history for this documentation site. v1.1.02026-12-04Unified Fibonacci elevation ladder across Light and Dark modes, obsidian site dock contrast fix, and Level 0 GuideLinkCards polish.Standardized .demo-card, .version-card, and section banners on Fibonacci --vd-shadow-* tokens in both Light and Dark themes.Fixed Light-mode obsidian site dock ink contrast and replaced hardcoded overlay/footer shadows with --vd-shadow-xl/2xl.Elevated nested GuideLinkCards into crisp Level 0 sub-cards with --vd-shadow-md hover lift and unclipped badges.v1.0.02026-12-03Initial standalone documentation template release.Isolated src/shell/ and scripts/shell/ boundary driven by src/docs.config.ts.Prerendered vite-ssg routes with canonical Fuse.js search index and sitemap.xml.Oola Studio Theme Customizer, split light/dark primaries, and bundled WOFF2 fonts."
     },
     {
       "id": "components-example",

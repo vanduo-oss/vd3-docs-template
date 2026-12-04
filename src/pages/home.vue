@@ -31,7 +31,10 @@ const features = [
 
 <template>
   <section id="home" class="vd-container vd-py-12">
-    <div class="vd-glass vd-p-8 vd-mb-8" style="border-radius: 1.5rem">
+    <div
+      class="vd-glass vd-shadow-xl vd-p-8 vd-mb-8"
+      style="border-radius: var(--vd-radius-fib-21, 1.3125rem)"
+    >
       <div class="vd-stack" data-gap="fib-13">
         <div class="vd-inline vd-gap-3" style="align-items: center">
           <ProjectBrandMark size="2.75rem" />
