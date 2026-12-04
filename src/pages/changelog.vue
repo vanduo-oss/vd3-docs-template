@@ -1,6 +1,17 @@
 <script setup lang="ts">
 const releases = [
   {
+    version: "1.1.0",
+    date: "2026-12-04",
+    summary:
+      "Unified Fibonacci elevation ladder across Light and Dark modes, obsidian site dock contrast fix, and Level 0 GuideLinkCards polish.",
+    items: [
+      "Standardized .demo-card, .version-card, and section banners on Fibonacci --vd-shadow-* tokens in both Light and Dark themes.",
+      "Fixed Light-mode obsidian site dock ink contrast and replaced hardcoded overlay/footer shadows with --vd-shadow-xl/2xl.",
+      "Elevated nested GuideLinkCards into crisp Level 0 sub-cards with --vd-shadow-md hover lift and unclipped badges.",
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-12-03",
     summary: "Initial standalone documentation template release.",
@@ -15,10 +26,7 @@ const releases = [
 
 <template>
   <section id="changelog" class="vd-container vd-py-10">
-    <div
-      class="changelog-header vd-glass vd-p-8 vd-mb-8"
-      style="border-radius: 1.25rem"
-    >
+    <div class="changelog-header vd-p-8 vd-mb-8">
       <h1 class="vd-mb-2">Changelog</h1>
       <p class="vd-text-secondary vd-m-0">
         Release history for this documentation site.

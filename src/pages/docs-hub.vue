@@ -45,10 +45,7 @@ const referenceLinks = [
 
 <template>
   <section id="docs-landing" class="vd-container vd-py-10">
-    <div
-      class="about-header vd-glass vd-p-8 vd-mb-8"
-      style="border-radius: 1.25rem"
-    >
+    <div class="about-header vd-p-8 vd-mb-8">
       <h1 class="vd-mb-2">Documentation</h1>
       <p class="vd-text-secondary vd-m-0">
         Explore setup guides and live component references built on the reusable
