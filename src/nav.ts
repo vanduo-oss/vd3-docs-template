@@ -100,6 +100,11 @@ export const nav: NavTree = {
 
 export const flattenNav = (tree: NavTree): NavSection[] => {
   const sections: NavSection[] = [];
+  for (const page of tree.pages) {
+    if (page.children?.length) {
+      sections.push(...page.children);
+    }
+  }
   for (const tab of tree.tabs) {
     for (const category of tab.categories) {
       for (const section of category.sections) {

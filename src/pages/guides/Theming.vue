@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const themeSnippet = `theme: {
@@ -14,7 +15,7 @@ const themeSnippet = `theme: {
 <template>
   <section id="theming">
     <h1 class="demo-title">
-      <i class="ph-bold ph-palette" aria-hidden="true"></i> Theming &amp; Fonts
+      <VdIcon name="palette" bold /> Theming &amp; Fonts
     </h1>
     <p class="vd-mb-6">
       The site dock ships with a live Theme Switcher (System / Light / Dark) and

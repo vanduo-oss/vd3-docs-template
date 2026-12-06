@@ -25,15 +25,15 @@ const releases = [
 </script>
 
 <template>
-  <section id="changelog" class="vd-container vd-py-10">
-    <div class="changelog-header vd-p-8 vd-mb-8">
-      <h1 class="vd-mb-2">Changelog</h1>
+  <section id="changelog" class="vd-container vd-p-6">
+    <div class="changelog-header vd-mb-8">
+      <h1 class="vd-mb-5">Changelog</h1>
       <p class="vd-text-secondary vd-m-0">
         Release history for this documentation site.
       </p>
     </div>
 
-    <div class="vd-stack" data-gap="fib-13">
+    <div class="vd-stack" data-gap="fib-21">
       <article
         v-for="release in releases"
         :key="release.version"
@@ -41,7 +41,7 @@ const releases = [
       >
         <div class="vd-card-header">
           <div
-            class="vd-inline vd-gap-3"
+            class="vd-inline vd-gap-5"
             style="justify-content: space-between; align-items: center"
           >
             <h2 class="h5 vd-m-0">v{{ release.version }}</h2>
@@ -49,7 +49,7 @@ const releases = [
           </div>
         </div>
         <div class="vd-card-body">
-          <p class="vd-mb-3">{{ release.summary }}</p>
+          <p class="vd-mb-5">{{ release.summary }}</p>
           <ul class="vd-m-0">
             <li v-for="item in release.items" :key="item">{{ item }}</li>
           </ul>

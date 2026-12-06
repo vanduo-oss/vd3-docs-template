@@ -1,0 +1,32 @@
+schema: spec-driven
+
+context: |
+  Project: vd3-docs-template (MIT, vanduo-oss org). Standalone Vue 3 + vite-ssg
+  documentation starter template powered by @vanduo-oss/vd3. Upstream source of
+  truth for `src/shell/**` and `scripts/shell/**` consumed by downstream docs sites
+  such as `vd3-docs`.
+  Architecture: `src/docs.config.ts` (pure TS config read by both browser and
+  Node build scripts), `src/brand.ts` (`BrandMark` component + optional
+  `faviconOptions`), `src/nav.ts`, `src/router.ts`, `src/pages/**`.
+  Reusable shell (`src/shell/**`, `scripts/shell/**`) MUST remain 100% generic
+  with zero downstream product identifiers (such as vd3-charts, vd3-flowchart,
+  vd3.vanduo.dev, Vd3Mark, Vd3BrandMark, vd3Catalog, or cbun).
+  Self-hosted palettes (fibonacci, open-color, radix, catppuccin) and 5 icon packs
+  (phosphor, lucide, material-symbols, heroicons, tabler) live strictly in the
+  docs shell so `@vanduo-oss/vd3` remains third-party-free.
+  Build pipeline: `vite-ssg build` -> `generate-sitemap.mjs` ->
+  `generate-search.mjs` -> (when added) `generate-markdown.mjs`.
+
+rules:
+  proposal:
+    - Distinguish shell changes (synced downstream) from starter-only changes
+    - Always include a "Non-goals" section
+  specs:
+    - Use Given/When/Then scenario format under each requirement
+    - Use SHALL/MUST for normative requirements
+    - Never reference downstream-only identifiers in shell specs or shell source
+  design:
+    - Keep `src/docs.config.ts` pure TypeScript with zero `.vue` imports so Node build scripts can import it
+    - Ensure SSR/SSG safety across all shell components and composables
+  tasks:
+    - Include pnpm test, pnpm run build, pnpm run typecheck, pnpm run lint, pnpm run stylelint, and pnpm run test:specs
