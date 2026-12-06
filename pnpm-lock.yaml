@@ -47,8 +47,8 @@ importers:
         specifier: 2.1.15
         version: 2.1.15(vue@3.5.46(typescript@6.0.3))
       '@vanduo-oss/vd3':
-        specifier: 1.9.5
-        version: 1.9.5(vue@3.5.46(typescript@6.0.3))
+        specifier: 2.0.0
+        version: 2.0.0(vue@3.5.46(typescript@6.0.3))
       fuse.js:
         specifier: 7.5.0
         version: 7.5.0
@@ -611,8 +611,8 @@ packages:
     peerDependencies:
       vue: '>=3.5.18'
 
-  '@vanduo-oss/vd3@1.9.5':
-    resolution: {integrity: sha512-ieZUI7rTTyWg386Qc6wV2SNBmDDLXL6PskENLnzGcqf5ilv8J2AUkoM919fzkr09Wpn5yDR04P6aSjMQGK+/Gg==}
+  '@vanduo-oss/vd3@2.0.0':
+    resolution: {integrity: sha512-BwluUklY8c0XMM2WxYDXtCYlvpX4fP2imY+Ggp61noWnBHIn3Zfz3vV7RHUbQF0OEHQsSDAMfhU3UVdxApoRMw==}
     engines: {node: '>=20.19.0', pnpm: '>=10'}
     peerDependencies:
       vue: '>=3.3.0'
@@ -2332,7 +2332,7 @@ snapshots:
       unhead: 2.1.15
       vue: 3.5.46(typescript@6.0.3)
 
-  '@vanduo-oss/vd3@1.9.5(vue@3.5.46(typescript@6.0.3))':
+  '@vanduo-oss/vd3@2.0.0(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       vue: 3.5.46(typescript@6.0.3)
 
