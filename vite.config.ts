@@ -12,6 +12,18 @@ const APP_VERSION = JSON.parse(
 
 const docsAppVue = fileURLToPath(new URL("./src/App.vue", import.meta.url));
 
+// Local-only: same-origin proxy to the agentation-mcp server so the embedded
+// Agentation toolbar on localhost dev/preview pages avoids CORS (the MCP
+// server only allows origins listed in AGENTATION_CORS_ORIGINS).
+const agentationProxy = {
+  "/agentation": {
+    target: "http://localhost:4747",
+    changeOrigin: true,
+    rewrite: (path: string) => path.replace(/^\/agentation/, ""),
+    ws: true,
+  },
+};
+
 /**
  * Vite's dep scanner (`extractImportPaths`) regex-lifts `import '…'` lines
  * out of `<script lang="ts">`, including ones that only live inside
@@ -48,6 +60,12 @@ export default defineConfig({
     entries: ["index.html"],
     exclude: ["@vanduo-oss/vd3"],
     include: ["fuse.js"],
+  },
+  server: {
+    proxy: agentationProxy,
+  },
+  preview: {
+    proxy: agentationProxy,
   },
   ssr: {
     // SSG must transform @vanduo-oss/vd3 .vue components during prerender.
