@@ -48,6 +48,23 @@ export function buildRoutes(): RouteRecordRaw[] {
     },
   ];
 
+  for (const page of nav.pages) {
+    for (const child of page.children ?? []) {
+      const component = sectionPages[child.id];
+      if (!component) continue;
+      routes.push({
+        path: child.route,
+        name: child.id,
+        component,
+        meta: {
+          title: `${child.title} — ${page.title}`,
+          category: page.title,
+          layout: "child",
+        },
+      });
+    }
+  }
+
   for (const tab of nav.tabs) {
     for (const category of tab.categories) {
       for (const section of category.sections) {

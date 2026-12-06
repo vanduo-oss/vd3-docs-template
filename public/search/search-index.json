@@ -40,7 +40,7 @@
         "Buttons & Badges",
         "Tabs & Alerts"
       ],
-      "bodyText": "Components Example Because documentation pages are standard Vue SFCs, you can render real interactive components right beside syntax-highlighted code snippets. Buttons & Badgesv1.9ReadyTabs & Alerts Interactive tabs and alerts inherit your active theme primary automatically."
+      "bodyText": "Open .md Components Example Because documentation pages are standard Vue SFCs, you can render real interactive components right beside syntax-highlighted code snippets. Buttons & Badgesv1.9ReadyTabs & Alerts Interactive tabs and alerts inherit your active theme primary automatically."
     },
     {
       "id": "configuration",
@@ -62,7 +62,7 @@
         "Site & Shell Config (src/docs.config.ts)",
         "Adding a New Page"
       ],
-      "bodyText": "Configuration The reusable shell in src/shell/ reads your site metadata from src/docs.config.ts, your brand mark and favicon from src/brand.ts, and your sidebar tree from src/nav.ts. Site & Shell Config (src/docs.config.ts) Keep src/docs.config.ts pure TypeScript (no .vue imports) so Node build scripts can read site.baseUrl and search overrides directly. Adding a New Page Create a new .vue file under src/pages/. Add its entry to src/nav.ts (for sidebar & search). Register its lazy import in src/router.ts. Run pnpm run build && pnpm run search:refresh."
+      "bodyText": "Open .md Configuration The reusable shell in src/shell/ reads your site metadata from src/docs.config.ts, your brand mark and favicon from src/brand.ts, and your sidebar tree from src/nav.ts. Site & Shell Config (src/docs.config.ts) Keep src/docs.config.ts pure TypeScript (no .vue imports) so Node build scripts can read site.baseUrl and search overrides directly. Adding a New Page Create a new .vue file under src/pages/. Add its entry to src/nav.ts (for sidebar & search). Register its lazy import in src/router.ts. Run pnpm run build && pnpm run search:refresh."
     },
     {
       "id": "docs",
@@ -106,7 +106,7 @@
         "2. Build static HTML and search index",
         "Next Steps"
       ],
-      "bodyText": "Getting Started This template gives you a complete Vue 3 + vite-ssg documentation site powered by @vanduo-oss/vd3, with zero external theme packages required. You own every file locally. 1. Install and run locally Requires Node.js 26+ and pnpm 10+ (via corepack enable). 2. Build static HTML and search indexpnpm run build prerenders all routes from src/router.ts into dist/, then generates dist/sitemap.xml and dist/search/search-index.json. Next StepsConfiguration NextEdit src/docs.config.ts, src/brand.ts, and src/nav.ts for your project.Components Example ReferenceSee interactive @vanduo-oss/vd3 demos inside a documentation page."
+      "bodyText": "Open .md Getting Started This template gives you a complete Vue 3 + vite-ssg documentation site powered by @vanduo-oss/vd3, with zero external theme packages required. You own every file locally. 1. Install and run locally Requires Node.js 26+ and pnpm 10+ (via corepack enable). 2. Build static HTML and search indexpnpm run build prerenders all routes from src/router.ts into dist/, then generates dist/sitemap.xml and dist/search/search-index.json. Next StepsConfiguration NextEdit src/docs.config.ts, src/brand.ts, and src/nav.ts for your project.Components Example ReferenceSee interactive @vanduo-oss/vd3 demos inside a documentation page."
     },
     {
       "id": "home",
@@ -123,11 +123,13 @@
       "tabTitle": "Overview",
       "headings": [
         "Project Docs",
-        "Static SSG & Search",
-        "Live Theme Studio",
-        "Pure Vue SFC Pages"
+        "Static SSG, Search & Agent Markdown",
+        "Live Theme Studio & Pluggable Packs",
+        "Author in Standard .vue Pages",
+        "Dual Human & Agent Outputs",
+        "Canonical Search & Sitemap"
       ],
-      "bodyText": "Vue 3 + vite-ssgProject DocsFast, accessible static documentation powered by Vue 3, vite-ssg, and @vanduo-oss/vd3.Static SSG & SearchPrerenders every route with vite-ssg and builds a canonical Fuse.js search index and sitemap.xml straight from dist/.Live Theme StudioIncludes split light/dark primaries, 24 Open Color & Fibonacci hues, bundled WOFF2 fonts, and a theme-reactive favicon.Pure Vue SFC PagesAuthor documentation in standard .vue components with live interactive demos, DocCodeSnippet tabs, and full TypeScript safety."
+      "bodyText": "Vue 3 + vite-ssgProject DocsFast, accessible static documentation powered by Vue 3, vite-ssg, and @vanduo-oss/vd3.01 · STARTER ARCHITECTURE.vd-surface-gridStatic SSG, Search & Agent Markdown Replace this golden section with your project overview. Every proportion follows the Fibonacci sequence and the 1 : 1.618 golden ratio. Canonical SSG Pipeline — Prerenders every route in src/nav.ts with vite-ssg. Agent-Native Endpoints — Emits sibling .md pages and /llms.txt from the exact HTML humans read. Getting Started Configuration Starter Pipeline1fr : 1.618fr Use the 1.618 major panel for interactive previews, architecture ledgers, or key metrics. Theme Attributesdata-*data-palettedata-themedata-primarydata-neutraldata-radiusdata-font02 · THEME STUDIO & TOKENS.vd-surface-dotsLive Theme Studio & Pluggable Packs Ships split light/dark primaries, 24 Fibonacci and external palette scales, 5 icon packs, and a theme-reactive favicon out of the box. Self-Hosted Palettes — Switch between Fibonacci, Open Color, Radix, and Catppuccin. Five Icon Packs — Phosphor, Lucide, Material Symbols, Heroicons, and Tabler ready in the shell. Theming Guide PURE VUE SFC.vd-surface-spiralAuthor in Standard .vue PagesReplace this tile with your primary product story, interactive playground, or architecture diagram. View Reference AGENT READY*.md + /llms.txtDual Human & Agent OutputsEvery HTML route automatically emits a clean Markdown sibling plus /llms.txt. View Reference ZERO DRIFTtest:contentCanonical Search & SitemapSearch index and sitemap read directly from prerendered dist/ HTML. View Reference"
     },
     {
       "id": "layout-patterns",
@@ -148,7 +150,7 @@
         "Three-Column Card Grid",
         "Related Pages"
       ],
-      "bodyText": "Layout Patterns Combine VD3 responsive grid classes with GuideLinkCards for clean, accessible documentation layouts. Three-Column Card GridOneTwoThree Related PagesGetting Started GuideInstall and run the starter locally.Components Example ReferenceInteractive component showcase."
+      "bodyText": "Open .md Layout Patterns Combine VD3 responsive grid classes with GuideLinkCards for clean, accessible documentation layouts. Three-Column Card GridOneTwoThree Related PagesGetting Started GuideInstall and run the starter locally.Components Example ReferenceInteractive component showcase."
     },
     {
       "id": "theming",
@@ -169,7 +171,7 @@
         "Theming & Fonts",
         "Split Light & Dark Defaults"
       ],
-      "bodyText": "Theming & Fonts The site dock ships with a live Theme Switcher (System / Light / Dark) and the Oola Studio VdThemeCustomizer supporting 24 primary hues, split light/dark defaults, neutral palettes, border radius, motion mode, and bundled WOFF2 fonts. Split Light & Dark Defaults Configure your first-visit defaults in src/docs.config.ts. Bundled WOFF2 fonts live in public/fonts/ so font switching works completely offline."
+      "bodyText": "Open .md Theming & Fonts The site dock ships with a live Theme Switcher (System / Light / Dark) and the Oola Studio VdThemeCustomizer supporting 24 primary hues, split light/dark defaults, neutral palettes, border radius, motion mode, and bundled WOFF2 fonts. Split Light & Dark Defaults Configure your first-visit defaults in src/docs.config.ts. Bundled WOFF2 fonts live in public/fonts/ so font switching works completely offline."
     }
   ]
 }
