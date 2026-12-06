@@ -39,8 +39,7 @@ const nextLinks = [
 <template>
   <section id="getting-started">
     <h1 class="demo-title">
-      <VdIcon name="rocket-launch" bold /> Getting
-      Started
+      <VdIcon name="rocket-launch" bold /> Getting Started
     </h1>
     <p class="vd-mb-6">
       This template gives you a complete Vue 3 +

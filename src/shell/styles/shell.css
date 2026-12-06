@@ -1054,7 +1054,9 @@ section:last-of-type {
 }
 
 .demo-card .vd-card-body h3:not(.vd-flow *, .vd-carousel *),
-.demo-card .vd-card-body h4:not(.vd-footer-heading, .vd-flow *, .vd-carousel *) {
+.demo-card
+  .vd-card-body
+  h4:not(.vd-footer-heading, .vd-flow *, .vd-carousel *) {
   color: var(--vd-color-primary);
 }
 

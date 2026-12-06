@@ -32,7 +32,7 @@ pnpm run dev
 - `src/brand.ts` — Exports your `BrandMark` Vue component and optional `faviconOptions` for `VdThemeCustomizer`.
 - `src/nav.ts` — Sidebar groups, search metadata, and top-level pages.
 - `src/router.ts` & `src/pages/` — Lazy-loaded `.vue` documentation pages.
-- `src/shell/` & `scripts/shell/` — Reusable docs shell (dock, sidebar, search modal, theme store, SSG sitemap/search scripts). You own every file locally and can customize anything.
+- `src/shell/` & `scripts/shell/` — Reusable docs shell (dock, sidebar, search modal, theme store, self-hosted external palettes & 5 icon packs, `DocCodeSnippet` wrapper, localhost Agentation toolbar, and SSG sitemap/search scripts). Upstream source of truth for downstream docs consumers.
 
 ## Commands
 
@@ -42,6 +42,7 @@ pnpm run build           # Prerender SSG routes + sitemap.xml + search-index.jso
 pnpm run search:refresh  # Update committed public/search/search-index.json
 pnpm run preview         # Preview dist/ on http://localhost:8787
 pnpm test                # Vitest unit suite
+pnpm run test:specs      # Validate OpenSpec + shell purity guard
 pnpm run test:a11y       # Playwright + axe accessibility smoke
 pnpm run test:e2e        # Playwright desktop suite
 ```

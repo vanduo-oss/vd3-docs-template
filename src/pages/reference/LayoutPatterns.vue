@@ -29,9 +29,7 @@ const related = [
 
 <template>
   <section id="layout-patterns">
-    <h1 class="demo-title">
-      <VdIcon name="layout" bold /> Layout Patterns
-    </h1>
+    <h1 class="demo-title"><VdIcon name="layout" bold /> Layout Patterns</h1>
     <p class="vd-mb-6">
       Combine VD3 responsive grid classes with <code>GuideLinkCards</code> for
       clean, accessible documentation layouts.

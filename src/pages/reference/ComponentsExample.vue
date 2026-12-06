@@ -21,8 +21,7 @@ const buttonHtml = `<button type="button" class="vd-btn vd-btn-primary">Primary<
 <template>
   <section id="components-example">
     <h1 class="demo-title">
-      <VdIcon name="squares-four" bold /> Components
-      Example
+      <VdIcon name="squares-four" bold /> Components Example
     </h1>
     <p class="vd-mb-6">
       Because documentation pages are standard Vue SFCs, you can render real

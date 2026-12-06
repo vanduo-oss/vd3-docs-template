@@ -21,7 +21,8 @@
     "test:e2e": "playwright test --project='Chromium Desktop'",
     "test:a11y": "playwright test a11y-smoke --project='Chromium Desktop'",
     "search:refresh": "node scripts/shell/generate-search.mjs --refresh",
-    "test:content": "node scripts/shell/generate-search.mjs --check"
+    "test:content": "node scripts/shell/generate-search.mjs --check",
+    "test:specs": "node scripts/check-specs.mjs"
   },
   "dependencies": {
     "@catppuccin/palette": "1.8.0",
