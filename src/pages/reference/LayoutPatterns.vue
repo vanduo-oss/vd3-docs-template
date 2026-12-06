@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 
@@ -29,7 +30,7 @@ const related = [
 <template>
   <section id="layout-patterns">
     <h1 class="demo-title">
-      <i class="ph-bold ph-layout" aria-hidden="true"></i> Layout Patterns
+      <VdIcon name="layout" bold /> Layout Patterns
     </h1>
     <p class="vd-mb-6">
       Combine VD3 responsive grid classes with <code>GuideLinkCards</code> for

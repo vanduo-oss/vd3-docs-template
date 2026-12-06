@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 
@@ -38,7 +39,7 @@ const nextLinks = [
 <template>
   <section id="getting-started">
     <h1 class="demo-title">
-      <i class="ph-bold ph-rocket-launch" aria-hidden="true"></i> Getting
+      <VdIcon name="rocket-launch" bold /> Getting
       Started
     </h1>
     <p class="vd-mb-6">

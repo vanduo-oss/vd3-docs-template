@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const configSnippet = `// src/docs.config.ts
@@ -34,7 +35,7 @@ export const docsConfig: DocsConfig = {
 <template>
   <section id="configuration">
     <h1 class="demo-title">
-      <i class="ph-bold ph-sliders-horizontal" aria-hidden="true"></i>
+      <VdIcon name="sliders-horizontal" bold />
       Configuration
     </h1>
     <p class="vd-mb-6">

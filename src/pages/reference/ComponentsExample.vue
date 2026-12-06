@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { VdAlert, VdBadge, VdButton, VdTabs } from "@vanduo-oss/vd3";
+import { VdAlert, VdBadge, VdButton, VdTabs, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const activeTab = ref("overview");
@@ -21,7 +21,7 @@ const buttonHtml = `<button type="button" class="vd-btn vd-btn-primary">Primary<
 <template>
   <section id="components-example">
     <h1 class="demo-title">
-      <i class="ph-bold ph-squares-four" aria-hidden="true"></i> Components
+      <VdIcon name="squares-four" bold /> Components
       Example
     </h1>
     <p class="vd-mb-6">

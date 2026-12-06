@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import { VdButton, VdCard } from "@vanduo-oss/vd3";
+import { VdButton, VdCard, VdIcon } from "@vanduo-oss/vd3";
 import ProjectBrandMark from "@/components/ProjectBrandMark.vue";
 import { docsConfig } from "@/docs.config";
 
@@ -19,7 +19,7 @@ const features = [
   {
     icon: "ph-palette",
     title: "Live Theme Studio",
-    desc: "Includes split light/dark primaries, 24 Open Color & Fibonacci hues, bundled WOFF2 fonts, and a theme-reactive favicon.",
+    desc: "Includes split light/dark primaries, 24 Fibonacci & pluggable palette hues, bundled WOFF2 fonts, multi-icon packs, and a theme-reactive favicon.",
   },
   {
     icon: "ph-code",
@@ -56,7 +56,7 @@ const features = [
             </VdButton>
           </RouterLink>
           <VdButton variant="ghost" size="lg" @click="openSearch">
-            <i class="ph-bold ph-magnifying-glass mr-2" aria-hidden="true"></i>
+            <VdIcon name="magnifying-glass" bold class="mr-2" />
             Search (Cmd+K)
           </VdButton>
         </div>
