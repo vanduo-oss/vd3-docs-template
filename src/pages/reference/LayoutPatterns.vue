@@ -40,7 +40,7 @@ const related = [
         <h2 class="h6 vd-m-0">Three-Column Card Grid</h2>
       </div>
       <div class="vd-card-body">
-        <div class="vd-row vd-gap-5 vd-mb-4">
+        <div class="vd-row vd-gap-6 vd-mb-6">
           <div class="vd-col-12 vd-col-md-4">
             <div class="vd-card"><div class="vd-card-body">One</div></div>
           </div>

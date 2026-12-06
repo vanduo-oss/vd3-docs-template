@@ -44,9 +44,9 @@ const referenceLinks = [
 </script>
 
 <template>
-  <section id="docs-landing" class="vd-container vd-py-10">
-    <div class="about-header vd-p-8 vd-mb-8">
-      <h1 class="vd-mb-2">Documentation</h1>
+  <section id="docs-landing" class="vd-container vd-p-6">
+    <div class="about-header vd-mb-8">
+      <h1 class="vd-mb-5">Documentation</h1>
       <p class="vd-text-secondary vd-m-0">
         Explore setup guides and live component references built on the reusable
         VD3 documentation shell.

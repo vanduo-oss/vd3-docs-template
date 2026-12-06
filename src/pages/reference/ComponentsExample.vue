@@ -33,11 +33,11 @@ const buttonHtml = `<button type="button" class="vd-btn vd-btn-primary">Primary<
         <h2 class="h6 vd-m-0">Buttons &amp; Badges</h2>
       </div>
       <div class="vd-card-body">
-        <div class="vd-inline vd-gap-3 vd-mb-4" style="flex-wrap: wrap">
+        <div class="docs-control-bar vd-mb-6">
           <VdButton variant="primary">Primary</VdButton>
           <VdButton variant="secondary">Secondary</VdButton>
           <VdButton variant="ghost">Ghost</VdButton>
-          <VdBadge variant="primary">v1.9</VdBadge>
+          <VdBadge variant="primary">v2.0</VdBadge>
           <VdBadge variant="success">Ready</VdBadge>
         </div>
         <DocCodeSnippet :vue="buttonVue" :html="buttonHtml" />
@@ -56,7 +56,7 @@ const buttonHtml = `<button type="button" class="vd-btn vd-btn-primary">Primary<
             { id: 'tokens', label: 'Tokens' },
           ]"
         />
-        <div class="vd-mt-4">
+        <div class="vd-mt-6">
           <VdAlert v-if="activeTab === 'overview'" variant="info">
             Interactive tabs and alerts inherit your active theme primary
             automatically.

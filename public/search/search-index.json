@@ -40,7 +40,7 @@
         "Buttons & Badges",
         "Tabs & Alerts"
       ],
-      "bodyText": "Open .md Components Example Because documentation pages are standard Vue SFCs, you can render real interactive components right beside syntax-highlighted code snippets. Buttons & Badgesv1.9ReadyTabs & Alerts Interactive tabs and alerts inherit your active theme primary automatically."
+      "bodyText": "Open .md Components Example Because documentation pages are standard Vue SFCs, you can render real interactive components right beside syntax-highlighted code snippets. Buttons & Badgesv2.0ReadyTabs & Alerts Interactive tabs and alerts inherit your active theme primary automatically."
     },
     {
       "id": "configuration",
