@@ -1,5 +1,26 @@
 <script setup lang="ts">
+const appVersion = __APP_VERSION__;
+
 const releases = [
+  {
+    version: "2.0.1",
+    date: "2026-12-12",
+    summary:
+      "Dev server serves the same Markdown routes as production, and page actions sit on the title row.",
+    items: [
+      "pnpm dev serves each nav route as .md plus /llms.txt and /llms-full.txt, and Open .md is available while developing.",
+      "Copy as Markdown and Open .md share the page title row, and drop under the title when the column is narrow.",
+      "Demo controls use .demo-control-row: a 13px gap, and ring buttons keep their offset margin.",
+    ],
+  },
+  {
+    version: "2.0.0",
+    date: "2026-12-06",
+    summary: "Starter aligned with @vanduo-oss/vd3 2.0.0.",
+    items: [
+      "package.json version is the template version downstream sites record when they sync the shell.",
+    ],
+  },
   {
     version: "1.1.0",
     date: "2026-12-04",
@@ -29,7 +50,9 @@ const releases = [
     <div class="changelog-header vd-mb-8">
       <h1 class="vd-mb-5">Changelog</h1>
       <p class="vd-text-secondary vd-m-0">
-        Release history for this documentation site.
+        Release history for this documentation template. Current version is v{{
+          appVersion
+        }}.
       </p>
     </div>
 

@@ -32,6 +32,7 @@ Never pass `:code`, `language`, `label`, or `:ts` (causes blank code boxes).
 - `src/shell/**` and `scripts/shell/**` are upstream reusable shell layers synced into downstream docs repositories.
 - Keep shell files 100% generic — never introduce downstream-specific package names, domains, brand marks, or bundle identifiers into `src/shell/**`, `scripts/shell/**`, or `openspec/specs/**`.
 - Downstream repositories MUST NOT edit `src/shell/**` or `scripts/shell/**` directly; edit here and run `pnpm run sync:shell` downstream.
+- `package.json` `"version"` is this template's version. Record each shell release in `CHANGELOG.md` and `src/pages/changelog.vue`. `sync:shell` stores that version as `sourceVersion` in the downstream `src/shell/.shell-sync.json`.
 
 ## Agent-Readable Outputs
 
@@ -41,6 +42,8 @@ Never pass `:code`, `language`, `label`, or `:ts` (causes blank code boxes).
 - `dist/llms.txt` (grouped index linking every `.md` route)
 - `dist/llms-full.txt` (concatenated corpus)
 - `dist/sitemap.xml` and `dist/search/search-index.json`
+
+`pnpm dev` serves those same `.md`, `/llms.txt`, and `/llms-full.txt` routes from memory (SSR plus `domToMarkdown`) so **Open .md** matches production without a build. The first `/llms.txt` request renders the nav set once and caches it until a source file changes.
 
 `public/_headers` serves `*.md` with `Content-Type: text/markdown; charset=utf-8` and `llms*.txt` as `text/plain; charset=utf-8`.
 
