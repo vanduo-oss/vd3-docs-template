@@ -32,6 +32,7 @@ Never pass `:code`, `language`, `label`, or `:ts` (causes blank code boxes).
 - `src/shell/**` and `scripts/shell/**` are upstream reusable shell layers synced into downstream docs repositories.
 - Keep shell files 100% generic — never introduce downstream-specific package names, domains, brand marks, or bundle identifiers into `src/shell/**`, `scripts/shell/**`, or `openspec/specs/**`.
 - Downstream repositories MUST NOT edit `src/shell/**` or `scripts/shell/**` directly; edit here and run `pnpm run sync:shell` downstream.
+- `package.json` `"version"` is this template's version. Record each shell release in `CHANGELOG.md` and `src/pages/changelog.vue`. `sync:shell` stores that version as `sourceVersion` in the downstream `src/shell/.shell-sync.json`.
 
 ## Agent-Readable Outputs
 
