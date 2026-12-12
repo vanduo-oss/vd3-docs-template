@@ -15,10 +15,12 @@
       "tabTitle": "Overview",
       "headings": [
         "Changelog",
+        "v2.0.1",
+        "v2.0.0",
         "v1.1.0",
         "v1.0.0"
       ],
-      "bodyText": "Changelog Release history for this documentation site. v1.1.02026-12-04Unified Fibonacci elevation ladder across Light and Dark modes, obsidian site dock contrast fix, and Level 0 GuideLinkCards polish.Standardized .demo-card, .version-card, and section banners on Fibonacci --vd-shadow-* tokens in both Light and Dark themes.Fixed Light-mode obsidian site dock ink contrast and replaced hardcoded overlay/footer shadows with --vd-shadow-xl/2xl.Elevated nested GuideLinkCards into crisp Level 0 sub-cards with --vd-shadow-md hover lift and unclipped badges.v1.0.02026-12-03Initial standalone documentation template release.Isolated src/shell/ and scripts/shell/ boundary driven by src/docs.config.ts.Prerendered vite-ssg routes with canonical Fuse.js search index and sitemap.xml.Oola Studio Theme Customizer, split light/dark primaries, and bundled WOFF2 fonts."
+      "bodyText": "Changelog Release history for this documentation template. Current version is v2.0.1. v2.0.12026-12-12Dev server serves the same Markdown routes as production, and page actions sit on the title row.pnpm dev serves each nav route as .md plus /llms.txt and /llms-full.txt, and Open .md is available while developing.Copy as Markdown and Open .md share the page title row, and drop under the title when the column is narrow.Demo controls use .demo-control-row: a 13px gap, and ring buttons keep their offset margin.v2.0.02026-12-06Starter aligned with @vanduo-oss/vd3 2.0.0.package.json version is the template version downstream sites record when they sync the shell.v1.1.02026-12-04Unified Fibonacci elevation ladder across Light and Dark modes, obsidian site dock contrast fix, and Level 0 GuideLinkCards polish.Standardized .demo-card, .version-card, and section banners on Fibonacci --vd-shadow-* tokens in both Light and Dark themes.Fixed Light-mode obsidian site dock ink contrast and replaced hardcoded overlay/footer shadows with --vd-shadow-xl/2xl.Elevated nested GuideLinkCards into crisp Level 0 sub-cards with --vd-shadow-md hover lift and unclipped badges.v1.0.02026-12-03Initial standalone documentation template release.Isolated src/shell/ and scripts/shell/ boundary driven by src/docs.config.ts.Prerendered vite-ssg routes with canonical Fuse.js search index and sitemap.xml.Oola Studio Theme Customizer, split light/dark primaries, and bundled WOFF2 fonts."
     },
     {
       "id": "components-example",
