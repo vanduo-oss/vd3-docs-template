@@ -42,6 +42,8 @@ Never pass `:code`, `language`, `label`, or `:ts` (causes blank code boxes).
 - `dist/llms-full.txt` (concatenated corpus)
 - `dist/sitemap.xml` and `dist/search/search-index.json`
 
+`pnpm dev` serves those same `.md`, `/llms.txt`, and `/llms-full.txt` routes from memory (SSR plus `domToMarkdown`) so **Open .md** matches production without a build. The first `/llms.txt` request renders the nav set once and caches it until a source file changes.
+
 `public/_headers` serves `*.md` with `Content-Type: text/markdown; charset=utf-8` and `llms*.txt` as `text/plain; charset=utf-8`.
 
 ## Verification Gates

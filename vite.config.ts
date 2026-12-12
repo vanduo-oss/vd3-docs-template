@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
+import { devMarkdownPlugin } from "./scripts/shell/dev-markdown-plugin.mjs";
 
 const APP_VERSION = JSON.parse(
   readFileSync(
@@ -43,7 +44,7 @@ function stubSnippetAppVueDuringDepScan(): Plugin {
 
 export default defineConfig({
   base: process.env.VITE_BASE ?? "/",
-  plugins: [stubSnippetAppVueDuringDepScan(), vue()],
+  plugins: [stubSnippetAppVueDuringDepScan(), devMarkdownPlugin(), vue()],
   define: {
     __APP_VERSION__: JSON.stringify(APP_VERSION),
   },
@@ -69,7 +70,7 @@ export default defineConfig({
   },
   ssr: {
     // SSG must transform @vanduo-oss/vd3 .vue components during prerender.
-    noExternal: ["@vanduo-oss/vd3"],
+    noExternal: ["@vanduo-oss/vd3", "vite-ssg"],
   },
   build: {
     target: "es2020",

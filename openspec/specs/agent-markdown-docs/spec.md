@@ -27,10 +27,40 @@ Post-build Markdown conversion (`*.md`, `/llms.txt`, `/llms-full.txt`), discover
 
 ### Requirement: page-markdown-discovery-and-headers
 
-`DocsAppShell.vue` MUST emit `<link rel="alternate" type="text/markdown">` pointing to the route's `.md` path; `DocPageActions.vue` MUST provide "Copy as Markdown" (with live DOM fallback in dev mode) and "Open .md" (when not in dev mode); and `public/_headers` MUST serve `*.md` with `Content-Type: text/markdown; charset=utf-8`.
+`DocsAppShell.vue` MUST emit `<link rel="alternate" type="text/markdown">` pointing to the route's `.md` path; `DocPageActions.vue` MUST provide "Copy as Markdown" (fetch the route `.md` first, then fall back to live DOM conversion) and "Open .md" in both dev and production; and `public/_headers` MUST serve `*.md` with `Content-Type: text/markdown; charset=utf-8`.
 
 #### Scenario: header link and page actions render
 
 - **GIVEN** a docs route rendered in `DocsAppShell`
 - **WHEN** the head and page actions bar are inspected
-- **THEN** `<link rel="alternate" type="text/markdown">` points to `<route>.md` and "Copy as Markdown" renders
+- **THEN** `<link rel="alternate" type="text/markdown">` points to `<route>.md`, "Copy as Markdown" renders, and "Open .md" links to that route's `.md` path
+
+### Requirement: dev-server-markdown-routes
+
+`pnpm dev` MUST serve each canonical `src/nav.ts` route at `/<route>.md` (`/index.md` for `/`), plus `/llms.txt` and `/llms-full.txt`, using `domToMarkdown` on `.doc-content ?? main` and the same index builder as `generate-markdown.mjs`.
+
+#### Scenario: dev server returns a page markdown file and the llms index
+
+- **GIVEN** `pnpm dev` is running
+- **WHEN** a client requests the `.md` path for a canonical nav route, and `/llms.txt`
+- **THEN** each response is 200 with a non-empty body
+
+### Requirement: dev-server-markdown-content-types
+
+Dev `*.md` responses MUST use `Content-Type: text/markdown; charset=utf-8`. Dev `/llms.txt` and `/llms-full.txt` responses MUST use `Content-Type: text/plain; charset=utf-8`.
+
+#### Scenario: content types match the production headers
+
+- **GIVEN** `pnpm dev` is running
+- **WHEN** a client requests a canonical `.md` route and `/llms.txt`
+- **THEN** the content types are `text/markdown; charset=utf-8` and `text/plain; charset=utf-8`
+
+### Requirement: dev-server-rejects-unknown-markdown
+
+`pnpm dev` MUST NOT serve a `/*.md` path that is not a canonical nav route.
+
+#### Scenario: unknown markdown path is not served
+
+- **GIVEN** `pnpm dev` is running
+- **WHEN** a client requests `/does-not-exist.md`
+- **THEN** the dev markdown handler does not return that path as markdown
