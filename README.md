@@ -12,6 +12,8 @@
 
 Standalone Vue 3 + `vite-ssg` documentation starter template powered by [`@vanduo-oss/vd3`](https://www.npmjs.com/package/@vanduo-oss/vd3). Agents use [SKILL.md](./SKILL.md).
 
+Heads up: this template is built on `@vanduo-oss/vd3`, which is no longer maintained (archived 2027-01-31). The template itself remains a working vite-ssg starter; fork freely and swap the UI layer if you need an actively maintained library.
+
 ## Security
 
 This repo is monitored with [Snyk](https://snyk.io/?utm_source=open-source&utm_medium=pg-ptr&utm_campaign=ref-2501-osp&utm_content=pg-cta).
